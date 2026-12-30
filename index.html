@@ -317,8 +317,9 @@
     }
 
     html[data-theme="dark"] .brand__logo {
-      background: #F4F2EC;
-      padding: 3px;
+      background: transparent;
+      padding: 0;
+      filter: url(#logoDarkFilter);
     }
 
     .brand:hover .brand__logo {
@@ -527,10 +528,10 @@
 
     /* Hero Section (01) */
     .hero {
-      min-height: calc(100svh - var(--header-h));
+      min-height: clamp(520px, 76vh, 720px);
       display: flex;
       align-items: center;
-      padding-block: clamp(3rem, 7vw, 6rem);
+      padding-block: clamp(2.25rem, 5vw, 4rem);
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
@@ -983,14 +984,14 @@
 
     .email-card__address {
       display: block;
-      margin: 0.65rem 0 0;
+      margin: 0.5rem 0 0;
       font-family: var(--font-mono);
       font-size: clamp(1.1rem, 2.5vw, 1.55rem);
       font-weight: 600;
       color: var(--text);
       direction: ltr;
       unicode-bidi: isolate;
-      text-align: start;
+      text-align: right;
       word-break: break-all;
     }
 
@@ -998,7 +999,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      padding-top: 1.25rem;
+      padding-top: 1rem;
       border-top: 1px solid var(--border);
     }
 
@@ -1009,7 +1010,9 @@
     .copy-feedback {
       font-size: 0.84rem;
       color: var(--accent);
-      min-height: 1.3em;
+      min-height: 0;
+      line-height: 1.4;
+      margin-top: 0.35rem;
       font-weight: 500;
     }
 
@@ -1117,7 +1120,11 @@
       margin: 0.3rem 0 0;
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
     }
 
     .modal-body p {
@@ -1140,7 +1147,7 @@
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
-      align-items: baseline;
+      align-items: flex-start;
       font-size: 0.94rem;
     }
 
@@ -1149,6 +1156,7 @@
       font-size: 0.76rem;
       color: var(--accent);
       font-weight: 600;
+      padding-top: 0.2em;
     }
 
     .modal-foot {
@@ -1203,6 +1211,17 @@
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
 
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <filter id="logoDarkFilter" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+        -0.2200 0 0 0 0.9569
+        -0.8750 0 0 0 0.9490
+        -1.0050 0 0 0 0.9255
+        0      0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
@@ -1215,9 +1234,9 @@
       </a>
 
       <nav class="nav-desktop" aria-label="منوی اصلی">
-        <a href="#projects" class="nav-link"><span class="nav-link__idx">02</span> پروژه‌ها</a>
-        <a href="#about" class="nav-link"><span class="nav-link__idx">03</span> درباره استودیو</a>
-        <a href="#contact" class="nav-link">ارتباط</a>
+        <a href="#projects" class="nav-link"><span class="nav-link__idx">01</span> پروژه‌ها</a>
+        <a href="#about" class="nav-link"><span class="nav-link__idx">02</span> درباره استودیو</a>
+        <a href="#contact" class="nav-link"><span class="nav-link__idx">03</span> ارتباط</a>
       </nav>
 
       <div class="header-actions">
@@ -1258,9 +1277,7 @@
         <div class="hero-content reveal is-visible">
           <div class="hero-eyebrow">
             <span class="hero-eyebrow__dot" aria-hidden="true"></span>
-            <span class="mono">01</span>
-            <span>—</span>
-            <bdi dir="ltr" class="latin">JADIDI STUDIO</bdi>
+            <bdi dir="ltr" class="latin"><span class="mono">01</span> — JADIDI STUDIO</bdi>
           </div>
 
           <h1 class="hero-title" id="hero-title">جدیدی استودیو</h1>
@@ -1349,7 +1366,7 @@
             </div>
 
             <p class="bento-card__desc">
-              نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده <bdi dir="ltr" class="mono">0–6000K</bdi>، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="latin">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.
+              نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="latin">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.
             </p>
 
             <div class="tag-row" aria-label="برچسب‌های پروژه">
@@ -1408,7 +1425,7 @@
 
             <div class="bento-card__title-row">
               <h3 class="bento-card__title"><bdi dir="ltr">OpenKit</bdi></h3>
-              <bdi dir="ltr" class="bento-card__en">Openkit Suite</bdi>
+              <bdi dir="ltr" class="bento-card__en">OpenKit Suite</bdi>
             </div>
 
             <p class="bento-card__desc">
@@ -1417,7 +1434,7 @@
 
             <div class="tag-row" aria-label="برچسب‌های پروژه">
               <span class="tag">تحت وب</span>
-              <span class="tag"><bdi dir="ltr" class="latin">Openkit</bdi></span>
+              <span class="tag"><bdi dir="ltr" class="latin">OpenKit</bdi></span>
               <span class="tag">حریم خصوصی</span>
             </div>
 
@@ -1537,7 +1554,7 @@
         <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr" class="latin">OpenKit</bdi></a>
         <a href="mailto:jadidiaraz04@gmail.com"><bdi dir="ltr" class="latin">jadidiaraz04@gmail.com</bdi></a>
       </div>
-      <div class="footer-copy"><bdi dir="ltr" class="mono">© <span id="footerYear">2026</span></bdi> جدیدی استودیو | <bdi dir="ltr" class="latin">Jadidi Studio</bdi></div>
+      <div class="footer-copy"><span dir="ltr" class="mono">© <span id="footerYear">2026</span></span> <span>جدیدی استودیو</span> <span aria-hidden="true">|</span> <bdi dir="ltr" class="latin">Jadidi Studio</bdi></div>
     </div>
   </footer>
 
@@ -1677,7 +1694,7 @@
         'openkit': {
           index: 'PRJ — 02 / OPENKIT SUITE',
           title: 'OpenKit',
-          titleEn: 'Openkit Suite',
+          titleEn: 'OpenKit Suite',
           url: 'https://arazj91.github.io/Openkit/',
           desc: 'جعبه ابزار سریع، متن‌باز و مبتنی بر حریم خصوصی برای توسعه‌دهندگان که کاملاً داخل مرورگر و بدون آپلود داده روی سرور اجرا می‌شود.',
           features: [
@@ -1709,14 +1726,13 @@
         tFa.textContent = data.title;
         modalTitle.appendChild(tFa);
         if (data.titleEn && data.titleEn !== data.title) {
-          var tSep = document.createTextNode(' ');
-          var tEn = document.createElement('bdi');
+          var tEn = document.createElement('span');
           tEn.setAttribute('dir', 'ltr');
           tEn.className = 'bento-card__en';
-          tEn.style.fontSize = '0.62em';
+          tEn.style.fontSize = '0.58em';
           tEn.style.fontWeight = '500';
-          tEn.textContent = '— ' + data.titleEn;
-          modalTitle.appendChild(tSep);
+          tEn.style.unicodeBidi = 'isolate';
+          tEn.textContent = data.titleEn;
           modalTitle.appendChild(tEn);
         }
         function appendBidiText(el, text) {
