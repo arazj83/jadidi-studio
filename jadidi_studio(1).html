@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F4F0" id="theme-color-meta">
+
+  <title>جدیدی استودیو | Jadidi Studio — ابزارها و نمایشگاه‌های تعاملی تحت وب</title>
+  <meta name="description" content="جدیدی استودیو (Jadidi Studio) پورتفولیو و ویترین رسمی پروژه‌های تعاملی تحت وب از جمله اطلس علم (Science Atlas) و جعبه ابزار توسعه‌دهندگان OpenKit — سریع، دقیق و بدون نیاز به نصب.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="جدیدی استودیو | Jadidi Studio">
+  <!-- اگر سایت روی دامنه اختصاصی یا زیرمسیر دیگری منتشر می‌شود، آدرس زیر را جایگزین کنید -->
+  <link rel="canonical" href="https://arazj83.github.io/">
+
+  <!-- Open Graph (Persian) -->
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="جدیدی استودیو | Jadidi Studio">
+  <meta property="og:title" content="جدیدی استودیو | Jadidi Studio — ابزارها و نمایشگاه‌های تعاملی تحت وب">
+  <meta property="og:description" content="ساخت ابزارها و نمایشگاه‌های تعاملی مستقیم در مرورگر: اطلس علم (Science Atlas) و OpenKit.">
+  <meta property="og:url" content="https://arazj83.github.io/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="جدیدی استودیو | Jadidi Studio">
+  <meta name="twitter:description" content="ساخت ابزارها و نمایشگاه‌های تعاملی مستقیم در مرورگر: اطلس علم و OpenKit.">
+
+  <!-- Inline Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111110'/%3E%3Crect x='14' y='14' width='36' height='36' fill='none' stroke='%23F5F4F0' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23C84323'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Vazirmatn + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://arazj83.github.io/#organization",
+        "name": "جدیدی استودیو",
+        "alternateName": "Jadidi Studio",
+        "url": "https://arazj83.github.io/",
+        "email": "mailto:jadidiaraz04@gmail.com",
+        "description": "ساخت ابزارها و نمایشگاه‌های تعاملی مستقیم در مرورگر.",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "general inquiry",
+          "email": "jadidiaraz04@gmail.com",
+          "availableLanguage": ["fa", "en"]
+        },
+        "sameAs": [
+          "https://arazj83.github.io/science_atlas/",
+          "https://arazj91.github.io/Openkit/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://arazj83.github.io/#website",
+        "url": "https://arazj83.github.io/",
+        "name": "جدیدی استودیو | Jadidi Studio",
+        "inLanguage": "fa-IR",
+        "publisher": {
+          "@id": "https://arazj83.github.io/#organization"
+        },
+        "hasPart": [
+          {
+            "@type": "WebApplication",
+            "name": "اطلس علم | Science Atlas",
+            "url": "https://arazj83.github.io/science_atlas/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "description": "نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی."
+          },
+          {
+            "@type": "WebApplication",
+            "name": "OpenKit",
+            "url": "https://arazj91.github.io/Openkit/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "description": "جعبه ابزار توسعه‌دهندگان و هوش مصنوعی درون‌دستگاهی با اجرای ۱۰۰٪ سمت کاربر (Client-Side) بدون آپلود داده روی سرور."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jadidi-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0C0B' : '#F5F4F0');
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       Design System: Editorial 9 Rules + Swiss Brutalist + Bento UI +
+       Apple Spatial UI (desktop-only glass) + Scrollytelling + Persian RTL
+       ===================================================================== */
+    :root {
+      --bg: #F5F4F0;
+      --surface: #FFFFFF;
+      --surface-soft: #ECEAE3;
+      --surface-glass: rgba(245, 244, 240, 0.78);
+      --modal-glass: rgba(255, 255, 255, 0.88);
+      --text: #111110;
+      --text-muted: #524F49;
+      --border: rgba(17, 17, 16, 0.14);
+      --border-strong: rgba(17, 17, 16, 0.86);
+      --accent: #C84323;
+      --accent-soft: rgba(200, 67, 35, 0.10);
+      --accent-ink: #FFFFFF;
+      --invert-bg: #111110;
+      --invert-ink: #F5F4F0;
+      --shadow-spatial: 0 24px 70px rgba(17, 17, 16, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+      --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Vazirmatn', system-ui, sans-serif;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-mech: cubic-bezier(0.2, 0, 0, 1);
+      --container: min(1320px, calc(100% - 2rem));
+      --header-h: 72px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0C0C0B;
+      --surface: #141412;
+      --surface-soft: #1C1C19;
+      --surface-glass: rgba(12, 12, 11, 0.78);
+      --modal-glass: rgba(20, 20, 18, 0.88);
+      --text: #F4F2EC;
+      --text-muted: #A9A49B;
+      --border: rgba(244, 242, 236, 0.15);
+      --border-strong: rgba(244, 242, 236, 0.88);
+      --accent: #EA6444;
+      --accent-soft: rgba(234, 100, 68, 0.14);
+      --accent-ink: #0C0C0B;
+      --invert-bg: #F4F2EC;
+      --invert-ink: #0C0C0B;
+      --shadow-spatial: 0 28px 80px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(244, 242, 236, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      /* Native instant scrolling — no CSS smooth-scroll conflict */
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: clip;
+      transition: background-color 0.25s var(--ease-mech), color 0.25s var(--ease-mech);
+    }
+
+    /* Strict Persian Typography & BiDi Rules */
+    h1, h2, h3, h4, h5, h6,
+    p, a, button, span, li, label {
+      letter-spacing: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .latin {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    input, textarea, select {
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      inset-inline-start: 1rem;
+      z-index: 200;
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      transition: top 0.15s var(--ease-mech);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Scroll Progress Bar (Scrollytelling) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      height: 2px;
+      z-index: 120;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .scroll-progress__bar {
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: right center;
+      transform: scaleX(0);
+    }
+
+    .scroll-progress__bar.is-scrolling {
+      will-change: transform;
+    }
+
+    /* Container */
+    .wrap {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    /* Header (solid on mobile, frosted glass on desktop only) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s var(--ease-mech), border-color 0.25s var(--ease-mech);
+    }
+
+    @media (min-width: 1025px) and (pointer: fine) {
+      .site-header {
+        background: var(--surface-glass);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 44px;
+      padding-block: 0.25rem;
+    }
+
+    .brand__mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      transition: transform 0.35s var(--ease-spring), border-color 0.18s var(--ease-mech);
+    }
+
+    .brand__mark::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .brand:hover .brand__mark {
+      border-color: var(--accent);
+    }
+
+    .brand:hover .brand__mark::after {
+      transform: scale(1.25) rotate(45deg);
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand__fa {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .brand__en {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin-top: 2px;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: color 0.14s var(--ease-mech), background-color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech);
+    }
+
+    .nav-link:hover {
+      color: var(--invert-ink);
+      background: var(--invert-bg);
+      border-color: var(--invert-bg);
+    }
+
+    .nav-link__idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .nav-link:hover .nav-link__idx {
+      color: var(--invert-ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      transition: background-color 0.14s var(--ease-mech), color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech), transform 0.25s var(--ease-spring);
+    }
+
+    .icon-btn:hover {
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      border-color: var(--invert-bg);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theme-icon-sun { display: none; }
+    .theme-icon-moon { display: block; }
+    html[data-theme="dark"] .theme-icon-sun { display: block; }
+    html[data-theme="dark"] .theme-icon-moon { display: none; }
+
+    .menu-btn {
+      display: inline-flex;
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .menu-btn {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--header-h);
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      z-index: 99;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 1rem 1rem 1.5rem;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s var(--ease-spring), opacity 0.25s var(--ease-mech);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer__list {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mobile-drawer__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      padding-inline: 0.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .mobile-drawer__link:last-child {
+      border-bottom: 0;
+    }
+
+    /* Sections */
+    main {
+      padding-top: var(--header-h);
+    }
+
+    .section {
+      border-bottom: 1px solid var(--border);
+      padding-block: clamp(4.5rem, 9vw, 8.5rem);
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-num {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Section (01) */
+    .hero {
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      align-items: center;
+      padding-block: clamp(3rem, 7vw, 6rem);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.18fr 0.82fr;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow__dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(3rem, 8.2vw, 6.8rem);
+      font-weight: 900;
+      line-height: 1.06;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 1.5rem 0 0;
+      max-width: 34ch;
+      font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    /* Swiss Brutalist Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-width: 40px;
+      min-height: 48px;
+      padding: 0.75rem 1.4rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.14s var(--ease-mech), color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech), transform 0.28s var(--ease-spring);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .btn--primary {
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      border-color: var(--invert-bg);
+    }
+
+    .btn--primary:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn--ghost:hover {
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+    }
+
+    .btn--sm {
+      min-height: 42px;
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* Hero 3D Stage */
+    .hero-stage {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 440px;
+      margin-inline: auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .hero-stage__canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-stage__fallback {
+      width: 68%;
+      height: 68%;
+      position: relative;
+      z-index: 1;
+      transition: opacity 0.35s var(--ease-mech);
+    }
+
+    .hero-stage.is-webgl .hero-stage__fallback {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hero-stage__label {
+      position: absolute;
+      left: 1rem;
+      bottom: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      direction: ltr;
+      unicode-bidi: isolate;
+      pointer-events: none;
+    }
+
+    .hero-stage__coord {
+      position: absolute;
+      right: 1rem;
+      top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      direction: ltr;
+      unicode-bidi: isolate;
+      pointer-events: none;
+    }
+
+    .hero-stage__cross {
+      position: absolute;
+      left: 1rem;
+      top: 0.85rem;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .hero-stage__cross::before,
+    .hero-stage__cross::after {
+      content: "";
+      position: absolute;
+      background: var(--border-strong);
+    }
+
+    .hero-stage__cross::before {
+      width: 10px;
+      height: 1px;
+      top: 4.5px;
+      left: 0;
+    }
+
+    .hero-stage__cross::after {
+      width: 1px;
+      height: 10px;
+      top: 0;
+      left: 4.5px;
+    }
+
+    /* Bento Grid (02 — Selected Projects) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+      }
+      .bento-span-6 { grid-column: span 6; }
+      .bento-span-4 { grid-column: span 4; }
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      transition: border-color 0.2s var(--ease-mech), transform 0.4s var(--ease-spring), background-color 0.25s var(--ease-mech);
+    }
+
+    .bento-card:hover,
+    .bento-card:active {
+      will-change: transform;
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .bento-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bento-card__index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .bento-card__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .bento-card__status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-visual {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-bottom: 1.5rem;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bento-card__title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .bento-card__title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .bento-card__en {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .bento-card__desc {
+      margin: 0 0 1.35rem;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .bento-card__actions {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .bento-card__actions .btn {
+      flex: 1 1 140px;
+    }
+
+    /* Principle Cards (Balanced Row 2: 3 × 4 cols = 12 cols) */
+    .principle-card {
+      padding: 1.65rem 1.75rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .principle-card:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .principle-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .principle-card__num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .principle-card__icon {
+      color: var(--text-muted);
+      width: 20px;
+      height: 20px;
+    }
+
+    .principle-card__title {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .principle-card__desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* About & Contact (03) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1.1fr;
+      }
+    }
+
+    .about-card,
+    .email-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .about-card__title {
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .about-card__text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      max-width: 48ch;
+    }
+
+    .about-card__meta {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .email-card__label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .email-card__address {
+      display: block;
+      margin: 0.65rem 0 0;
+      font-family: var(--font-mono);
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      font-weight: 600;
+      color: var(--text);
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: start;
+      word-break: break-all;
+    }
+
+    .email-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .email-card__actions .btn {
+      flex: 1 1 150px;
+    }
+
+    .copy-feedback {
+      font-size: 0.84rem;
+      color: var(--accent);
+      min-height: 1.3em;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 2.5rem;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-width: 40px;
+      min-height: 40px;
+      color: var(--text-muted);
+      border-bottom: 1px solid transparent;
+      transition: color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Project Detail Modal (Desktop Spatial Frosted Glass) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(12, 12, 11, 0.52);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-mech);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 1025px) and (pointer: fine) {
+      .modal-panel {
+        background: var(--surface);
+        box-shadow: var(--shadow-spatial);
+      }
+    }
+
+    .modal-panel {
+      width: min(680px, 100%);
+      max-height: min(88dvh, 760px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3.5vw, 2.25rem);
+      transform: translateY(18px) scale(0.975);
+      transition: transform 0.36s var(--ease-spring);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0.3rem 0 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .modal-body p {
+      margin: 0 0 1.25rem;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+
+    .modal-list {
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-list li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem;
+      align-items: baseline;
+      font-size: 0.94rem;
+    }
+
+    .modal-list__idx {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-foot .btn {
+      flex: 1 1 160px;
+    }
+
+    /* Scroll Reveal Animations (transform + opacity only) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn, .bento-card, .principle-card, .modal-panel, .modal-backdrop, .mobile-drawer, .brand__mark, .brand__mark::after, .icon-btn, .site-header {
+        transition: none !important;
+        transform: none !important;
+      }
+      .bento-card:hover,
+      .principle-card:hover {
+        will-change: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="جدیدی استودیو — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">
+          <span class="brand__fa">جدیدی استودیو</span>
+          <span class="brand__en">JADIDI STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="منوی اصلی">
+        <a href="#projects" class="nav-link"><span class="nav-link__idx">02</span> پروژه‌ها</a>
+        <a href="#about" class="nav-link"><span class="nav-link__idx">03</span> درباره استودیو</a>
+        <a href="#contact" class="nav-link">ارتباط</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <path d="M3 7h18M3 12h18M3 17h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="wrap">
+      <ul class="mobile-drawer__list">
+        <li><a href="#top" class="mobile-drawer__link"><span>خانه</span><span class="mono" style="color: var(--accent);">01</span></a></li>
+        <li><a href="#projects" class="mobile-drawer__link"><span>پروژه‌ها</span><span class="mono" style="color: var(--accent);">02</span></a></li>
+        <li><a href="#about" class="mobile-drawer__link"><span>درباره استودیو و ارتباط</span><span class="mono" style="color: var(--accent);">03</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 01 — Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-content reveal is-visible">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow__dot" aria-hidden="true"></span>
+            <span class="mono">01</span>
+            <span>—</span>
+            <bdi dir="ltr" class="latin">JADIDI STUDIO</bdi>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">جدیدی استودیو</h1>
+          <p class="hero-subtitle">ساخت ابزارها و نمایشگاه‌های تعاملی، مستقیم در مرورگر.</p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn--primary">
+              <span>مشاهده پروژه‌ها</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost">در ارتباط بمانیم</a>
+          </div>
+        </div>
+
+        <!-- Lightweight 3D Geometric Stage (Three.js + crisp SVG fallback) -->
+        <div class="hero-stage reveal is-visible" id="heroStage" aria-hidden="true">
+          <span class="hero-stage__cross"></span>
+          <span class="hero-stage__coord"><bdi dir="ltr">OBJ / 01</bdi></span>
+          <canvas class="hero-stage__canvas" id="heroCanvas"></canvas>
+
+          <!-- Clean Architectural SVG Fallback (shown if WebGL unavailable) -->
+          <svg class="hero-stage__fallback" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="130" cy="130" r="96" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+            <ellipse cx="130" cy="130" rx="108" ry="42" transform="rotate(-24 130 130)" stroke="var(--accent)" stroke-width="1.5"/>
+            <polygon points="130,44 202,94 182,182 78,182 58,94" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.85"/>
+            <polygon points="130,44 182,182 58,94 202,94 78,182" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.28"/>
+            <circle cx="130" cy="130" r="10" fill="var(--accent)"/>
+          </svg>
+
+          <span class="hero-stage__label"><bdi dir="ltr">INTERACTIVE WEB EXHIBITS</bdi></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — Selected Projects Bento -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta"><span class="section-num">02</span> — پروژه‌های منتخب</div>
+            <h2 class="section-title" id="projects-title">ویترین کارها</h2>
+          </div>
+          <p class="section-note">دو پروژه زنده که بدون نیاز به نصب یا ثبت‌نام، مستقیم در مرورگر اجرا می‌شوند.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Project 1: Science Atlas -->
+          <article class="bento-card bento-span-6 reveal">
+            <div class="bento-card__top">
+              <span class="bento-card__index"><bdi dir="ltr">PRJ — 01</bdi></span>
+              <span class="bento-card__status">فعال روی وب</span>
+            </div>
+
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 640 280" direction="ltr" style="direction:ltr;unicode-bidi:isolate;" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
+                  <line x1="80" y1="0" x2="80" y2="280"/>
+                  <line x1="160" y1="0" x2="160" y2="280"/>
+                  <line x1="240" y1="0" x2="240" y2="280"/>
+                  <line x1="320" y1="0" x2="320" y2="280"/>
+                  <line x1="400" y1="0" x2="400" y2="280"/>
+                  <line x1="480" y1="0" x2="480" y2="280"/>
+                  <line x1="560" y1="0" x2="560" y2="280"/>
+                  <line x1="0" y1="70" x2="640" y2="70"/>
+                  <line x1="0" y1="140" x2="640" y2="140"/>
+                  <line x1="0" y1="210" x2="640" y2="210"/>
+                </g>
+                <!-- Abstract Periodic Grid + Atomic Orbital -->
+                <circle cx="320" cy="140" r="88" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+                <ellipse cx="320" cy="140" rx="132" ry="44" transform="rotate(-18 320 140)" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+                <ellipse cx="320" cy="140" rx="132" ry="44" transform="rotate(24 320 140)" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1"/>
+                <circle cx="320" cy="140" r="14" fill="var(--accent)"/>
+                <circle cx="195" cy="112" r="5" fill="currentColor"/>
+                <circle cx="430" cy="176" r="5" fill="currentColor"/>
+                <text x="24" y="34" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">118 ELEMENTS</text>
+                <text x="24" y="256" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">0 — 6000 K</text>
+                <text x="616" y="256" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">24 ORGANS</text>
+              </svg>
+            </div>
+
+            <div class="bento-card__title-row">
+              <h3 class="bento-card__title">اطلس علم</h3>
+              <bdi dir="ltr" class="bento-card__en">Science Atlas</bdi>
+            </div>
+
+            <p class="bento-card__desc">
+              نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده <bdi dir="ltr" class="mono">0–6000K</bdi>، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="latin">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.
+            </p>
+
+            <div class="tag-row" aria-label="برچسب‌های پروژه">
+              <span class="tag">تعاملی</span>
+              <span class="tag">علمی</span>
+              <span class="tag">تحت وب</span>
+            </div>
+
+            <div class="bento-card__actions">
+              <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                <span>باز کردن سایت</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn--ghost btn--sm" data-open-modal="science-atlas">
+                <span>مشاهده جزئیات</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: OpenKit -->
+          <article class="bento-card bento-span-6 reveal">
+            <div class="bento-card__top">
+              <span class="bento-card__index"><bdi dir="ltr">PRJ — 02</bdi></span>
+              <span class="bento-card__status">فعال روی وب</span>
+            </div>
+
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 640 280" direction="ltr" style="direction:ltr;unicode-bidi:isolate;" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
+                  <line x1="80" y1="0" x2="80" y2="280"/>
+                  <line x1="160" y1="0" x2="160" y2="280"/>
+                  <line x1="240" y1="0" x2="240" y2="280"/>
+                  <line x1="320" y1="0" x2="320" y2="280"/>
+                  <line x1="400" y1="0" x2="400" y2="280"/>
+                  <line x1="480" y1="0" x2="480" y2="280"/>
+                  <line x1="560" y1="0" x2="560" y2="280"/>
+                  <line x1="0" y1="70" x2="640" y2="70"/>
+                  <line x1="0" y1="140" x2="640" y2="140"/>
+                  <line x1="0" y1="210" x2="640" y2="210"/>
+                </g>
+                <!-- Modular Bento Blocks representing Developer Suite -->
+                <rect x="190" y="64" width="110" height="72" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3"/>
+                <rect x="314" y="64" width="136" height="72" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+                <rect x="190" y="150" width="160" height="66" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"/>
+                <rect x="364" y="150" width="86" height="66" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.3"/>
+                <circle cx="382" cy="100" r="8" fill="var(--accent)"/>
+                <line x1="212" y1="92" x2="274" y2="92" stroke="currentColor" stroke-opacity="0.5" stroke-width="2"/>
+                <line x1="212" y1="108" x2="254" y2="108" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>
+                <text x="24" y="34" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">100% CLIENT-SIDE</text>
+                <text x="24" y="256" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">DEV &amp; AI SUITE</text>
+                <text x="616" y="256" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">EN / FA / ES / TR</text>
+              </svg>
+            </div>
+
+            <div class="bento-card__title-row">
+              <h3 class="bento-card__title"><bdi dir="ltr">OpenKit</bdi></h3>
+              <bdi dir="ltr" class="bento-card__en">Openkit Suite</bdi>
+            </div>
+
+            <p class="bento-card__desc">
+              مجموعه ابزارهای توسعه‌دهندگان و هوش مصنوعی درون‌دستگاهی با اجرای ۱۰۰٪ سمت کاربر (بدون آپلود داده به سرور)، در ۵ دسته‌بندی شامل هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه و محاسبه‌گرها، با پشتیبانی از ۴ زبان از جمله فارسی.
+            </p>
+
+            <div class="tag-row" aria-label="برچسب‌های پروژه">
+              <span class="tag">تحت وب</span>
+              <span class="tag"><bdi dir="ltr" class="latin">Openkit</bdi></span>
+              <span class="tag">حریم خصوصی</span>
+            </div>
+
+            <div class="bento-card__actions">
+              <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                <span>باز کردن سایت</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn--ghost btn--sm" data-open-modal="openkit">
+                <span>مشاهده جزئیات</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Balanced Row 2: Studio Principles (3 × 4 cols = 12 cols, zero orphans) -->
+          <article class="bento-card principle-card bento-span-4 reveal">
+            <div class="principle-card__head">
+              <span class="principle-card__num"><bdi dir="ltr">01</bdi> / اصل طراحی</span>
+              <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="9" x2="9" y2="21"/>
+              </svg>
+            </div>
+            <h3 class="principle-card__title">طراحی تمیز</h3>
+            <p class="principle-card__desc">ساختار واضح، کنتراست بالا و دوری از شلوغی اضافی تا تمرکز اصلی روی محتوا و ابزار باقی بماند.</p>
+          </article>
+
+          <article class="bento-card principle-card bento-span-4 reveal">
+            <div class="principle-card__head">
+              <span class="principle-card__num"><bdi dir="ltr">02</bdi> / عملکرد</span>
+              <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="principle-card__title">سرعت بالا در موبایل</h3>
+            <p class="principle-card__desc">بارگذاری سبک، انیمیشن‌های بهینه روی کارت گرافیک و تجربه لمسی روان روی نمایشگرهای کوچک.</p>
+          </article>
+
+          <article class="bento-card principle-card bento-span-4 reveal">
+            <div class="principle-card__head">
+              <span class="principle-card__num"><bdi dir="ltr">03</bdi> / دسترسی‌پذیری</span>
+              <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+              </svg>
+            </div>
+            <h3 class="principle-card__title">اجرای مستقیم بدون نصب</h3>
+            <p class="principle-card__desc">همه پروژه‌ها مستقیم درون مرورگر اجرا می‌شوند؛ بدون نیاز به نصب نرم‌افزار یا ساخت حساب کاربری.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — About & Contact -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta"><span class="section-num">03</span> — در ارتباط بمانیم</div>
+            <h2 class="section-title" id="about-title">درباره استودیو و تماس</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="about-card reveal">
+            <div>
+              <h3 class="about-card__title">جدیدی استودیو چیست؟</h3>
+              <p class="about-card__text">
+                جدیدی استودیو فضای مستقل برای ساخت و انتشار تجربه‌ها و ابزارهای تعاملی تحت وب است. هدف ساده است: تبدیل ایده‌های علمی و ابزارهای کاربردی روزمره به رابط‌هایی سریع، خوانا و در دسترس برای همه در مرورگر.
+              </p>
+            </div>
+            <div class="about-card__meta">
+              <span><bdi dir="ltr" class="latin">Web-First</bdi></span>
+              <span><bdi dir="ltr" class="latin">Zero Install</bdi></span>
+              <span><bdi dir="ltr" class="latin">RTL / LTR</bdi></span>
+            </div>
+          </div>
+
+          <div class="email-card reveal" id="contact">
+            <div>
+              <span class="email-card__label">ایمیل مستقیم</span>
+              <bdi dir="ltr" class="email-card__address" id="emailAddress">jadidiaraz04@gmail.com</bdi>
+              <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="email-card__actions">
+              <button type="button" class="btn btn--primary" id="copyEmailBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13"/>
+                  <path d="M5 15H4V4h11v1"/>
+                </svg>
+                <span>کپی ایمیل</span>
+              </button>
+              <a href="mailto:jadidiaraz04@gmail.com" class="btn btn--ghost">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16"/>
+                  <path d="m22 7-10 6L2 7"/>
+                </svg>
+                <span>ارسال ایمیل</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer">اطلس علم (<bdi dir="ltr" class="latin">Science Atlas</bdi>)</a>
+        <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr" class="latin">OpenKit</bdi></a>
+        <a href="mailto:jadidiaraz04@gmail.com"><bdi dir="ltr" class="latin">jadidiaraz04@gmail.com</bdi></a>
+      </div>
+      <div class="footer-copy"><bdi dir="ltr" class="mono">© <span id="footerYear">2026</span></bdi> جدیدی استودیو | <bdi dir="ltr" class="latin">Jadidi Studio</bdi></div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <div>
+          <bdi dir="ltr" class="mono" id="modalIndex" style="font-size: 0.78rem; color: var(--accent); font-weight: 600; display: inline-block;"></bdi>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="بستن جزئیات">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="modalDesc"></p>
+        <ul class="modal-list" id="modalFeatures"></ul>
+      </div>
+
+      <div class="modal-foot">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="modalVisitLink">
+          <span>باز کردن سایت</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+        <button type="button" class="btn btn--ghost" id="modalDismissBtn">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightweight Three.js (graceful SVG fallback if offline/blocked; native scroll with zero Lenis) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isDesktopPointer = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 1025px)').matches;
+
+      /* Footer Year */
+      var yearEl = document.getElementById('footerYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      /* Theme Toggle with safe localStorage */
+      var themeBtn = document.getElementById('themeToggle');
+      var themeMeta = document.getElementById('theme-color-meta');
+      function applyTheme(next) {
+        document.documentElement.setAttribute('data-theme', next);
+        if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#0C0C0B' : '#F5F4F0');
+        try { localStorage.setItem('jadidi-theme', next); } catch (e) {}
+        if (window.__updateHeroSceneColors) window.__updateHeroSceneColors(next);
+      }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      /* Mobile Menu Drawer */
+      var menuBtn = document.getElementById('menuToggle');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+      function setDrawer(open) {
+        if (!menuBtn || !mobileDrawer) return;
+        mobileDrawer.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+      }
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', function () {
+          setDrawer(!mobileDrawer.classList.contains('is-open'));
+        });
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setDrawer(false); });
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth >= 768) setDrawer(false);
+        });
+      }
+
+      /* Copy Email (one-click with Clipboard API fallback) */
+      var copyBtn = document.getElementById('copyEmailBtn');
+      var feedback = document.getElementById('copyFeedback');
+      var EMAIL = 'jadidiaraz04@gmail.com';
+      var copyTimer = null;
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          function showCopied() {
+            if (feedback) feedback.textContent = 'ایمیل کپی شد.';
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              if (feedback) feedback.textContent = '';
+            }, 2600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(showCopied).catch(function () {
+              fallbackCopy(EMAIL, showCopied);
+            });
+          } else {
+            fallbackCopy(EMAIL, showCopied);
+          }
+        });
+      }
+      function fallbackCopy(text, done) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+        done();
+      }
+
+      /* Project Details Modal */
+      var PROJECTS = {
+        'science-atlas': {
+          index: 'PRJ — 01 / SCIENCE ATLAS',
+          title: 'اطلس علم',
+          titleEn: 'Science Atlas',
+          url: 'https://arazj83.github.io/science_atlas/',
+          desc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
+          features: [
+            'جدول مندلیف تعاملی شامل ۱۱۸ عنصر',
+            'شبیه‌ساز دمای زنده از ۰ تا ۶۰۰۰ کلوین',
+            'آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام',
+            'نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی'
+          ]
+        },
+        'openkit': {
+          index: 'PRJ — 02 / OPENKIT SUITE',
+          title: 'OpenKit',
+          titleEn: 'Openkit Suite',
+          url: 'https://arazj91.github.io/Openkit/',
+          desc: 'جعبه ابزار سریع، متن‌باز و مبتنی بر حریم خصوصی برای توسعه‌دهندگان که کاملاً داخل مرورگر و بدون آپلود داده روی سرور اجرا می‌شود.',
+          features: [
+            'اجرای ۱۰۰٪ سمت کاربر (Client-Side) بدون آپلود به سرور',
+            'هوش مصنوعی درون‌دستگاهی: حذف پس‌زمینه تصویر، تشخیص متن هوش مصنوعی و خلاصه‌سازی',
+            '۵ دسته‌بندی: هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه، محاسبه‌گرها',
+            'پشتیبانی از ۴ زبان (انگلیسی، فارسی، اسپانیایی، ترکی)، تم روشن/تاریک، علاقه‌مندی‌ها و جستجوی سریع (Ctrl+K)'
+          ]
+        }
+      };
+
+      var modal = document.getElementById('projectModal');
+      var modalIndex = document.getElementById('modalIndex');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalDesc = document.getElementById('modalDesc');
+      var modalFeatures = document.getElementById('modalFeatures');
+      var modalVisit = document.getElementById('modalVisitLink');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+      var dismissModalBtn = document.getElementById('modalDismissBtn');
+      var lastFocused = null;
+
+      function openModal(key) {
+        var data = PROJECTS[key];
+        if (!data || !modal) return;
+        lastFocused = document.activeElement;
+        modalIndex.textContent = data.index;
+        modalTitle.innerHTML = '';
+        var tFa = document.createElement('span');
+        tFa.textContent = data.title;
+        modalTitle.appendChild(tFa);
+        if (data.titleEn && data.titleEn !== data.title) {
+          var tSep = document.createTextNode(' ');
+          var tEn = document.createElement('bdi');
+          tEn.setAttribute('dir', 'ltr');
+          tEn.className = 'bento-card__en';
+          tEn.style.fontSize = '0.62em';
+          tEn.style.fontWeight = '500';
+          tEn.textContent = '— ' + data.titleEn;
+          modalTitle.appendChild(tSep);
+          modalTitle.appendChild(tEn);
+        }
+        function appendBidiText(el, text) {
+          var tokenRe = /(0–6000K|X-Ray|Science Atlas|OpenKit|Openkit|Client-Side|Ctrl\+K|jadidiaraz04@gmail\.com|\b\d+\s*[–-]\s*\d+\s*K\b)/g;
+          var last = 0;
+          var m;
+          while ((m = tokenRe.exec(text)) !== null) {
+            if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+            var bdi = document.createElement('bdi');
+            bdi.setAttribute('dir', 'ltr');
+            bdi.className = 'latin';
+            bdi.textContent = m[0];
+            el.appendChild(bdi);
+            last = tokenRe.lastIndex;
+          }
+          if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+        }
+        modalDesc.textContent = '';
+        appendBidiText(modalDesc, data.desc);
+        modalVisit.href = data.url;
+        modalFeatures.innerHTML = '';
+        data.features.forEach(function (item, i) {
+          var li = document.createElement('li');
+          var idx = document.createElement('span');
+          idx.className = 'modal-list__idx';
+          idx.textContent = '0' + (i + 1);
+          var txt = document.createElement('span');
+          appendBidiText(txt, item);
+          li.appendChild(idx);
+          li.appendChild(txt);
+          modalFeatures.appendChild(li);
+        });
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (closeModalBtn) closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-open-modal'));
+        });
+      });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (dismissModalBtn) dismissModalBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal();
+          setDrawer(false);
+        }
+      });
+
+      /* Scroll Progress Bar (transform scaleX only, cached maxScroll — zero scroll reflow) */
+      var progressBar = document.getElementById('scrollProgressBar');
+      var maxScroll = 0;
+      var ticking = false;
+      var isScrolling = false;
+      var scrollStopTimer = null;
+      var onScrollStateChange = null;
+
+      function measureScroll() {
+        maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      }
+
+      function updateScrollProgress() {
+        if (progressBar) {
+          var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+          progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+        ticking = false;
+      }
+
+      function handleScroll() {
+        if (!isScrolling) {
+          isScrolling = true;
+          if (progressBar) progressBar.classList.add('is-scrolling');
+          if (onScrollStateChange) onScrollStateChange(true);
+        }
+        if (scrollStopTimer) clearTimeout(scrollStopTimer);
+        scrollStopTimer = setTimeout(function () {
+          isScrolling = false;
+          if (progressBar) progressBar.classList.remove('is-scrolling');
+          if (onScrollStateChange) onScrollStateChange(false);
+        }, 140);
+
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }
+
+      measureScroll();
+      updateScrollProgress();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', function () {
+        measureScroll();
+        updateScrollProgress();
+      }, { passive: true });
+
+      /* Scroll Reveal via IntersectionObserver (native browser scroll — zero Lenis overhead) */
+      var revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      /* Ultra-lightweight Three.js Hero Sculpture
+         - Pauses immediately during scroll, when offscreen, or when tab is hidden
+         - Clamped deltaTime (<= 0.05s) so resuming never jumps
+         - Mobile-safe pixelRatio (1 on mobile, <= 1.25 on desktop), antialias off on mobile
+         - rAF-throttled pointermove on desktop only, full dispose() cleanup */
+      function initHero3D() {
+        if (prefersReduced || typeof window.THREE === 'undefined') return;
+        var stage = document.getElementById('heroStage');
+        var canvas = document.getElementById('heroCanvas');
+        if (!stage || !canvas) return;
+
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: isDesktopPointer,
+            preserveDrawingBuffer: false,
+            powerPreference: 'default',
+            stencil: false
+          });
+        } catch (err) {
+          return;
+        }
+        renderer.shadowMap.enabled = false;
+        renderer.setPixelRatio(isDesktopPointer ? Math.min(window.devicePixelRatio || 1, 1.25) : 1);
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.z = 5.45;
+
+        var group = new THREE.Group();
+        scene.add(group);
+
+        var icoGeo = new THREE.IcosahedronGeometry(1.18, 0);
+        var wireMat = new THREE.MeshBasicMaterial({ color: 0x111110, wireframe: true, transparent: true, opacity: 0.72 });
+        var icoMesh = new THREE.Mesh(icoGeo, wireMat);
+        group.add(icoMesh);
+
+        var coreGeo = new THREE.OctahedronGeometry(0.42, 0);
+        var coreMat = new THREE.MeshBasicMaterial({ color: 0xC84323 });
+        var coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        group.add(coreMesh);
+
+        var ringGeo = new THREE.TorusGeometry(1.62, 0.016, 6, 64);
+        var ringMat = new THREE.MeshBasicMaterial({ color: 0xC84323, transparent: true, opacity: 0.85 });
+        var ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = Math.PI * 0.38;
+        ringMesh.rotation.y = -Math.PI * 0.14;
+        group.add(ringMesh);
+
+        function updateColors(theme) {
+          var isDark = theme === 'dark';
+          wireMat.color.setHex(isDark ? 0xF4F2EC : 0x111110);
+          coreMat.color.setHex(isDark ? 0xEA6444 : 0xC84323);
+          ringMat.color.setHex(isDark ? 0xEA6444 : 0xC84323);
+          if (rafId === null) renderer.render(scene, camera);
+        }
+        updateColors(document.documentElement.getAttribute('data-theme') || 'light');
+        window.__updateHeroSceneColors = updateColors;
+
+        var stageRect = stage.getBoundingClientRect();
+        function resize() {
+          stageRect = stage.getBoundingClientRect();
+          if (stageRect.width === 0 || stageRect.height === 0) return;
+          renderer.setSize(stageRect.width, stageRect.height, false);
+          camera.aspect = stageRect.width / stageRect.height;
+          camera.updateProjectionMatrix();
+          if (rafId === null) renderer.render(scene, camera);
+        }
+
+        var inView = true;
+        var docVisible = !document.hidden;
+        var rafId = null;
+        var lastTime = 0;
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        stage.classList.add('is-webgl');
+
+        var targetX = 0;
+        var targetY = 0;
+        var pendingPointer = null;
+        var pointerRafId = null;
+
+        function flushPointer() {
+          pointerRafId = null;
+          if (!pendingPointer || stageRect.width === 0 || stageRect.height === 0) return;
+          targetX = ((pendingPointer.x - stageRect.left) / stageRect.width - 0.5) * 0.6;
+          targetY = ((pendingPointer.y - stageRect.top) / stageRect.height - 0.5) * 0.6;
+          pendingPointer = null;
+        }
+
+        function onPointerMove(e) {
+          pendingPointer = { x: e.clientX, y: e.clientY };
+          if (pointerRafId === null) {
+            pointerRafId = requestAnimationFrame(flushPointer);
+          }
+        }
+
+        function onPointerLeave() {
+          pendingPointer = null;
+          targetX = 0;
+          targetY = 0;
+        }
+
+        if (isDesktopPointer) {
+          stage.addEventListener('pointermove', onPointerMove, { passive: true });
+          stage.addEventListener('pointerleave', onPointerLeave, { passive: true });
+        }
+
+        function canRun() {
+          return inView && docVisible && !isScrolling && !prefersReduced;
+        }
+
+        function stopLoop() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          lastTime = 0;
+        }
+
+        function renderLoop(now) {
+          if (!canRun()) {
+            stopLoop();
+            return;
+          }
+          var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
+          lastTime = now;
+
+          var smooth = 1 - Math.exp(-2.6 * dt);
+          group.rotation.y += 0.27 * dt;
+          group.rotation.x += (targetY - group.rotation.x) * smooth;
+          group.rotation.z += (targetX * 0.4 - group.rotation.z) * smooth;
+          coreMesh.rotation.y -= 0.72 * dt;
+          coreMesh.rotation.x += 0.48 * dt;
+          ringMesh.rotation.z += 0.18 * dt;
+
+          renderer.render(scene, camera);
+          rafId = requestAnimationFrame(renderLoop);
+        }
+
+        function startLoop() {
+          if (rafId === null && canRun()) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(renderLoop);
+          }
+        }
+
+        onScrollStateChange = function (scrollingNow) {
+          if (scrollingNow) {
+            stopLoop();
+          } else {
+            startLoop();
+          }
+        };
+
+        var obs = null;
+        if ('IntersectionObserver' in window) {
+          obs = new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView) {
+              stageRect = stage.getBoundingClientRect();
+              startLoop();
+            } else {
+              stopLoop();
+            }
+          }, { threshold: 0.05 });
+          obs.observe(stage);
+        }
+
+        function onVisibilityChange() {
+          docVisible = !document.hidden;
+          if (docVisible) startLoop();
+          else stopLoop();
+        }
+        document.addEventListener('visibilitychange', onVisibilityChange);
+
+        window.__disposeHero3D = function () {
+          stopLoop();
+          if (pointerRafId !== null) {
+            cancelAnimationFrame(pointerRafId);
+            pointerRafId = null;
+          }
+          if (obs) obs.disconnect();
+          window.removeEventListener('resize', resize);
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+          if (isDesktopPointer) {
+            stage.removeEventListener('pointermove', onPointerMove);
+            stage.removeEventListener('pointerleave', onPointerLeave);
+          }
+          icoGeo.dispose();
+          coreGeo.dispose();
+          ringGeo.dispose();
+          wireMat.dispose();
+          coreMat.dispose();
+          ringMat.dispose();
+          renderer.dispose();
+        };
+
+        renderer.render(scene, camera);
+        startLoop();
+      }
+
+      if (document.readyState === 'complete') {
+        initHero3D();
+      } else {
+        window.addEventListener('load', initHero3D, { once: true });
+      }
+      window.addEventListener('pagehide', function () {
+        if (window.__disposeHero3D) window.__disposeHero3D();
+      });
+    })();
+  </script>
+</body>
+</html>
