@@ -100,6 +100,11 @@
         var theme = saved || (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('theme-color-meta');
+        var savedLang = localStorage.getItem('jadidi-lang');
+        if (savedLang === 'en' || savedLang === 'fa') {
+          document.documentElement.setAttribute('lang', savedLang);
+          document.documentElement.setAttribute('dir', savedLang === 'en' ? 'ltr' : 'rtl');
+        }
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0C0B' : '#F5F4F0');
       } catch (e) {}
     })();
@@ -317,9 +322,9 @@
     }
 
     html[data-theme="dark"] .brand__logo {
-      background: transparent;
-      padding: 0;
-      filter: url(#logoDarkFilter);
+      background: #E8E5DD;
+      border: 1px solid rgba(244, 242, 236, 0.22);
+      padding: 3px;
     }
 
     .brand:hover .brand__logo {
@@ -528,10 +533,10 @@
 
     /* Hero Section (01) */
     .hero {
-      min-height: clamp(520px, 76vh, 720px);
+      min-height: clamp(500px, 74vh, 720px);
       display: flex;
       align-items: center;
-      padding-block: clamp(2.25rem, 5vw, 4rem);
+      padding-block: clamp(3rem, 7vw, 6rem);
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
@@ -984,14 +989,14 @@
 
     .email-card__address {
       display: block;
-      margin: 0.5rem 0 0;
+      margin: 0.65rem 0 0;
       font-family: var(--font-mono);
       font-size: clamp(1.1rem, 2.5vw, 1.55rem);
       font-weight: 600;
       color: var(--text);
       direction: ltr;
       unicode-bidi: isolate;
-      text-align: right;
+      text-align: start;
       word-break: break-all;
     }
 
@@ -999,7 +1004,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      padding-top: 1rem;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--border);
     }
 
@@ -1010,9 +1015,7 @@
     .copy-feedback {
       font-size: 0.84rem;
       color: var(--accent);
-      min-height: 0;
-      line-height: 1.4;
-      margin-top: 0.35rem;
+      min-height: 1.3em;
       font-weight: 500;
     }
 
@@ -1120,11 +1123,7 @@
       margin: 0.3rem 0 0;
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 800;
-      line-height: 1.25;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
+      line-height: 1.2;
     }
 
     .modal-body p {
@@ -1156,7 +1155,6 @@
       font-size: 0.76rem;
       color: var(--accent);
       font-weight: 600;
-      padding-top: 0.2em;
     }
 
     .modal-foot {
@@ -1183,6 +1181,76 @@
       transform: translateY(0);
     }
 
+
+    /* Bilingual FA/EN Toggle & Direction-Aware Polish */
+    .lang-btn {
+      width: auto;
+      min-width: 44px;
+      height: 44px;
+      padding-inline: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    html[dir="ltr"] .scroll-progress__bar {
+      transform-origin: left center;
+    }
+
+    html[dir="rtl"] .scroll-progress__bar {
+      transform-origin: right center;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3 {
+      letter-spacing: -0.02em;
+    }
+
+    html[dir="rtl"] .email-card__address {
+      text-align: right;
+    }
+
+    html[dir="ltr"] .email-card__address {
+      text-align: left;
+    }
+
+    .hero-eyebrow__bdi {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .modal-title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .modal-title-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62em;
+      font-weight: 500;
+      color: var(--text-muted);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .copy-feedback {
+      min-height: 1.15em;
+      margin-top: 0.35rem;
+    }
+
+    .footer-copy {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1204,42 +1272,32 @@
   </style>
 </head>
 <body>
-  <a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+  <a href="#main" class="skip-link" data-i18n="skipLink">پرش به محتوای اصلی</a>
 
   <!-- Top Scroll Progress Bar -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
 
-  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
-    <defs>
-      <filter id="logoDarkFilter" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-        -0.2200 0 0 0 0.9569
-        -0.8750 0 0 0 0.9490
-        -1.0050 0 0 0 0.9255
-        0      0 0 1 0"/>
-      </filter>
-    </defs>
-  </svg>
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
-      <a href="#top" class="brand" aria-label="جدیدی استودیو — صفحه اصلی">
+      <a href="#top" class="brand" id="brandLink" aria-label="جدیدی استودیو — صفحه اصلی">
         <img src="./logo.png" alt="لوگوی جدیدی استودیو" class="brand__logo" width="34" height="34" decoding="async">
         <span class="brand__text">
-          <span class="brand__fa">جدیدی استودیو</span>
+          <span class="brand__fa" data-i18n="brandName">جدیدی استودیو</span>
           <span class="brand__en">JADIDI STUDIO</span>
         </span>
       </a>
 
-      <nav class="nav-desktop" aria-label="منوی اصلی">
-        <a href="#projects" class="nav-link"><span class="nav-link__idx">01</span> پروژه‌ها</a>
-        <a href="#about" class="nav-link"><span class="nav-link__idx">02</span> درباره استودیو</a>
-        <a href="#contact" class="nav-link"><span class="nav-link__idx">03</span> ارتباط</a>
+      <nav class="nav-desktop" id="navDesktop" aria-label="منوی اصلی">
+        <a href="#projects" class="nav-link"><span class="nav-link__idx">02</span> <span data-i18n="navProjects">پروژه‌ها</span></a>
+        <a href="#about" class="nav-link"><span class="nav-link__idx">03</span> <span data-i18n="navAbout">درباره استودیو</span></a>
+        <a href="#contact" class="nav-link"><span class="nav-link__idx">04</span> <span data-i18n="navContact">ارتباط</span></a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="تغییر زبان به انگلیسی" title="Switch language">EN</button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
           <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -1263,9 +1321,9 @@
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="wrap">
       <ul class="mobile-drawer__list">
-        <li><a href="#top" class="mobile-drawer__link"><span>خانه</span><span class="mono" style="color: var(--accent);">01</span></a></li>
-        <li><a href="#projects" class="mobile-drawer__link"><span>پروژه‌ها</span><span class="mono" style="color: var(--accent);">02</span></a></li>
-        <li><a href="#about" class="mobile-drawer__link"><span>درباره استودیو و ارتباط</span><span class="mono" style="color: var(--accent);">03</span></a></li>
+        <li><a href="#top" class="mobile-drawer__link"><span data-i18n="mobHome">خانه</span><span class="mono" style="color: var(--accent);">01</span></a></li>
+        <li><a href="#projects" class="mobile-drawer__link"><span data-i18n="navProjects">پروژه‌ها</span><span class="mono" style="color: var(--accent);">02</span></a></li>
+        <li><a href="#about" class="mobile-drawer__link"><span data-i18n="mobAboutContact">درباره استودیو و ارتباط</span><span class="mono" style="color: var(--accent);">03</span></a></li>
       </ul>
     </div>
   </div>
@@ -1277,20 +1335,20 @@
         <div class="hero-content reveal is-visible">
           <div class="hero-eyebrow">
             <span class="hero-eyebrow__dot" aria-hidden="true"></span>
-            <bdi dir="ltr" class="latin"><span class="mono">01</span> — JADIDI STUDIO</bdi>
+            <bdi dir="ltr" class="hero-eyebrow__bdi"><span class="mono">01</span><span>—</span><span class="latin">JADIDI STUDIO</span></bdi>
           </div>
 
-          <h1 class="hero-title" id="hero-title">جدیدی استودیو</h1>
-          <p class="hero-subtitle">ساخت ابزارها و نمایشگاه‌های تعاملی، مستقیم در مرورگر.</p>
+          <h1 class="hero-title" id="hero-title" data-i18n="heroTitle">جدیدی استودیو</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">ساخت ابزارها و نمایشگاه‌های تعاملی، مستقیم در مرورگر.</p>
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn--primary">
-              <span>مشاهده پروژه‌ها</span>
+              <span data-i18n="ctaProjects">مشاهده پروژه‌ها</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 5v14M5 12l7 7 7-7"/>
               </svg>
             </a>
-            <a href="#contact" class="btn btn--ghost">در ارتباط بمانیم</a>
+            <a href="#contact" class="btn btn--ghost" data-i18n="ctaContact">در ارتباط بمانیم</a>
           </div>
         </div>
 
@@ -1319,10 +1377,10 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="section-meta"><span class="section-num">02</span> — پروژه‌های منتخب</div>
-            <h2 class="section-title" id="projects-title">ویترین کارها</h2>
+            <div class="section-meta"><span class="section-num">02</span> — <span data-i18n="sec2Meta">پروژه‌های منتخب</span></div>
+            <h2 class="section-title" id="projects-title" data-i18n="sec2Title">ویترین کارها</h2>
           </div>
-          <p class="section-note">دو پروژه زنده که بدون نیاز به نصب یا ثبت‌نام، مستقیم در مرورگر اجرا می‌شوند.</p>
+          <p class="section-note" data-i18n="sec2Note">دو پروژه زنده که بدون نیاز به نصب یا ثبت‌نام، مستقیم در مرورگر اجرا می‌شوند.</p>
         </div>
 
         <div class="bento-grid">
@@ -1330,7 +1388,7 @@
           <article class="bento-card bento-span-6 reveal">
             <div class="bento-card__top">
               <span class="bento-card__index"><bdi dir="ltr">PRJ — 01</bdi></span>
-              <span class="bento-card__status">فعال روی وب</span>
+              <span class="bento-card__status" data-i18n="statusLive">فعال روی وب</span>
             </div>
 
             <div class="project-visual" aria-hidden="true">
@@ -1361,29 +1419,29 @@
             </div>
 
             <div class="bento-card__title-row">
-              <h3 class="bento-card__title">اطلس علم</h3>
+              <h3 class="bento-card__title" data-i18n="saTitle">اطلس علم</h3>
               <bdi dir="ltr" class="bento-card__en">Science Atlas</bdi>
             </div>
 
-            <p class="bento-card__desc">
+            <p class="bento-card__desc" data-i18n="saDesc">
               نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="latin">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.
             </p>
 
             <div class="tag-row" aria-label="برچسب‌های پروژه">
-              <span class="tag">تعاملی</span>
-              <span class="tag">علمی</span>
-              <span class="tag">تحت وب</span>
+              <span class="tag" data-i18n="tagInteractive">تعاملی</span>
+              <span class="tag" data-i18n="tagScience">علمی</span>
+              <span class="tag" data-i18n="tagWeb">تحت وب</span>
             </div>
 
             <div class="bento-card__actions">
               <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
-                <span>باز کردن سایت</span>
+                <span data-i18n="btnOpenSite">باز کردن سایت</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M7 17L17 7M7 7h10v10"/>
                 </svg>
               </a>
               <button type="button" class="btn btn--ghost btn--sm" data-open-modal="science-atlas">
-                <span>مشاهده جزئیات</span>
+                <span data-i18n="btnDetails">مشاهده جزئیات</span>
               </button>
             </div>
           </article>
@@ -1392,7 +1450,7 @@
           <article class="bento-card bento-span-6 reveal">
             <div class="bento-card__top">
               <span class="bento-card__index"><bdi dir="ltr">PRJ — 02</bdi></span>
-              <span class="bento-card__status">فعال روی وب</span>
+              <span class="bento-card__status" data-i18n="statusLive">فعال روی وب</span>
             </div>
 
             <div class="project-visual" aria-hidden="true">
@@ -1428,25 +1486,25 @@
               <bdi dir="ltr" class="bento-card__en">OpenKit Suite</bdi>
             </div>
 
-            <p class="bento-card__desc">
+            <p class="bento-card__desc" data-i18n="okDesc">
               مجموعه ابزارهای توسعه‌دهندگان و هوش مصنوعی درون‌دستگاهی با اجرای ۱۰۰٪ سمت کاربر (بدون آپلود داده به سرور)، در ۵ دسته‌بندی شامل هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه و محاسبه‌گرها، با پشتیبانی از ۴ زبان از جمله فارسی.
             </p>
 
             <div class="tag-row" aria-label="برچسب‌های پروژه">
-              <span class="tag">تحت وب</span>
+              <span class="tag" data-i18n="tagWeb">تحت وب</span>
               <span class="tag"><bdi dir="ltr" class="latin">OpenKit</bdi></span>
-              <span class="tag">حریم خصوصی</span>
+              <span class="tag" data-i18n="tagPrivacy">حریم خصوصی</span>
             </div>
 
             <div class="bento-card__actions">
               <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
-                <span>باز کردن سایت</span>
+                <span data-i18n="btnOpenSite">باز کردن سایت</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M7 17L17 7M7 7h10v10"/>
                 </svg>
               </a>
               <button type="button" class="btn btn--ghost btn--sm" data-open-modal="openkit">
-                <span>مشاهده جزئیات</span>
+                <span data-i18n="btnDetails">مشاهده جزئیات</span>
               </button>
             </div>
           </article>
@@ -1454,39 +1512,39 @@
           <!-- Balanced Row 2: Studio Principles (3 × 4 cols = 12 cols, zero orphans) -->
           <article class="bento-card principle-card bento-span-4 reveal">
             <div class="principle-card__head">
-              <span class="principle-card__num"><bdi dir="ltr">01</bdi> / اصل طراحی</span>
+              <span class="principle-card__num"><bdi dir="ltr">01</bdi> / <span data-i18n="p1Label">اصل طراحی</span></span>
               <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18"/>
                 <line x1="3" y1="9" x2="21" y2="9"/>
                 <line x1="9" y1="9" x2="9" y2="21"/>
               </svg>
             </div>
-            <h3 class="principle-card__title">طراحی تمیز</h3>
-            <p class="principle-card__desc">ساختار واضح، کنتراست بالا و دوری از شلوغی اضافی تا تمرکز اصلی روی محتوا و ابزار باقی بماند.</p>
+            <h3 class="principle-card__title" data-i18n="p1Title">طراحی تمیز</h3>
+            <p class="principle-card__desc" data-i18n="p1Desc">ساختار واضح، کنتراست بالا و دوری از شلوغی اضافی تا تمرکز اصلی روی محتوا و ابزار باقی بماند.</p>
           </article>
 
           <article class="bento-card principle-card bento-span-4 reveal">
             <div class="principle-card__head">
-              <span class="principle-card__num"><bdi dir="ltr">02</bdi> / عملکرد</span>
+              <span class="principle-card__num"><bdi dir="ltr">02</bdi> / <span data-i18n="p2Label">عملکرد</span></span>
               <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
               </svg>
             </div>
-            <h3 class="principle-card__title">سرعت بالا در موبایل</h3>
-            <p class="principle-card__desc">بارگذاری سبک، انیمیشن‌های بهینه روی کارت گرافیک و تجربه لمسی روان روی نمایشگرهای کوچک.</p>
+            <h3 class="principle-card__title" data-i18n="p2Title">سرعت بالا در موبایل</h3>
+            <p class="principle-card__desc" data-i18n="p2Desc">بارگذاری سبک، انیمیشن‌های بهینه روی کارت گرافیک و تجربه لمسی روان روی نمایشگرهای کوچک.</p>
           </article>
 
           <article class="bento-card principle-card bento-span-4 reveal">
             <div class="principle-card__head">
-              <span class="principle-card__num"><bdi dir="ltr">03</bdi> / دسترسی‌پذیری</span>
+              <span class="principle-card__num"><bdi dir="ltr">03</bdi> / <span data-i18n="p3Label">دسترسی‌پذیری</span></span>
               <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"/>
                 <line x1="3" y1="12" x2="21" y2="12"/>
                 <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
               </svg>
             </div>
-            <h3 class="principle-card__title">اجرای مستقیم بدون نصب</h3>
-            <p class="principle-card__desc">همه پروژه‌ها مستقیم درون مرورگر اجرا می‌شوند؛ بدون نیاز به نصب نرم‌افزار یا ساخت حساب کاربری.</p>
+            <h3 class="principle-card__title" data-i18n="p3Title">اجرای مستقیم بدون نصب</h3>
+            <p class="principle-card__desc" data-i18n="p3Desc">همه پروژه‌ها مستقیم درون مرورگر اجرا می‌شوند؛ بدون نیاز به نصب نرم‌افزار یا ساخت حساب کاربری.</p>
           </article>
         </div>
       </div>
@@ -1497,16 +1555,16 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="section-meta"><span class="section-num">03</span> — در ارتباط بمانیم</div>
-            <h2 class="section-title" id="about-title">درباره استودیو و تماس</h2>
+            <div class="section-meta"><span class="section-num">03</span> — <span data-i18n="sec3Meta">در ارتباط بمانیم</span></div>
+            <h2 class="section-title" id="about-title" data-i18n="sec3Title">درباره استودیو و تماس</h2>
           </div>
         </div>
 
         <div class="contact-grid">
           <div class="about-card reveal">
             <div>
-              <h3 class="about-card__title">جدیدی استودیو چیست؟</h3>
-              <p class="about-card__text">
+              <h3 class="about-card__title" data-i18n="aboutHeading">جدیدی استودیو چیست؟</h3>
+              <p class="about-card__text" data-i18n="aboutText">
                 جدیدی استودیو فضای مستقل برای ساخت و انتشار تجربه‌ها و ابزارهای تعاملی تحت وب است. هدف ساده است: تبدیل ایده‌های علمی و ابزارهای کاربردی روزمره به رابط‌هایی سریع، خوانا و در دسترس برای همه در مرورگر.
               </p>
             </div>
@@ -1519,7 +1577,7 @@
 
           <div class="email-card reveal" id="contact">
             <div>
-              <span class="email-card__label">ایمیل مستقیم</span>
+              <span class="email-card__label" data-i18n="emailLabel">ایمیل مستقیم</span>
               <bdi dir="ltr" class="email-card__address" id="emailAddress">jadidiaraz04@gmail.com</bdi>
               <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
             </div>
@@ -1530,14 +1588,14 @@
                   <rect x="9" y="9" width="13" height="13"/>
                   <path d="M5 15H4V4h11v1"/>
                 </svg>
-                <span>کپی ایمیل</span>
+                <span data-i18n="btnCopyEmail">کپی ایمیل</span>
               </button>
               <a href="mailto:jadidiaraz04@gmail.com" class="btn btn--ghost">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="16"/>
                   <path d="m22 7-10 6L2 7"/>
                 </svg>
-                <span>ارسال ایمیل</span>
+                <span data-i18n="btnSendEmail">ارسال ایمیل</span>
               </a>
             </div>
           </div>
@@ -1550,11 +1608,11 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-links">
-        <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer">اطلس علم (<bdi dir="ltr" class="latin">Science Atlas</bdi>)</a>
+        <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer" data-i18n="footerSa">اطلس علم (<bdi dir="ltr" class="latin">Science Atlas</bdi>)</a>
         <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr" class="latin">OpenKit</bdi></a>
         <a href="mailto:jadidiaraz04@gmail.com"><bdi dir="ltr" class="latin">jadidiaraz04@gmail.com</bdi></a>
       </div>
-      <div class="footer-copy"><span dir="ltr" class="mono">© <span id="footerYear">2026</span></span> <span>جدیدی استودیو</span> <span aria-hidden="true">|</span> <bdi dir="ltr" class="latin">Jadidi Studio</bdi></div>
+      <div class="footer-copy"><span dir="ltr" class="mono">© <span id="footerYear">2026</span></span> <span data-i18n="footerBrand">جدیدی استودیو</span> <span aria-hidden="true">|</span> <bdi dir="ltr" class="latin">Jadidi Studio</bdi></div>
     </div>
   </footer>
 
@@ -1580,12 +1638,12 @@
 
       <div class="modal-foot">
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="modalVisitLink">
-          <span>باز کردن سایت</span>
+          <span data-i18n="btnOpenSite">باز کردن سایت</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M7 17L17 7M7 7h10v10"/>
           </svg>
         </a>
-        <button type="button" class="btn btn--ghost" id="modalDismissBtn">بستن</button>
+        <button type="button" class="btn btn--ghost" id="modalDismissBtn" data-i18n="btnClose">بستن</button>
       </div>
     </div>
   </div>
@@ -1600,6 +1658,161 @@
       var isDesktopPointer = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 1025px)').matches;
 
       /* Footer Year */
+      /* Bilingual I18N Engine (Default: FA / RTL, Instant Switch: EN / LTR) */
+      var I18N = {
+        fa: {
+          pageTitle: 'جدیدی استودیو | Jadidi Studio — ابزارها و نمایشگاه‌های تعاملی تحت وب',
+          brandAria: 'جدیدی استودیو — صفحه اصلی',
+          brandName: 'جدیدی استودیو',
+          navAria: 'منوی اصلی',
+          themeAria: 'تغییر تم روشن و تاریک',
+          menuAria: 'باز کردن منو',
+          closeModalAria: 'بستن جزئیات',
+          langSwitchAria: 'تغییر زبان به انگلیسی',
+          langSwitchText: 'EN',
+          skipLink: 'پرش به محتوای اصلی',
+          mobHome: 'خانه',
+          navProjects: 'پروژه‌ها',
+          navAbout: 'درباره استودیو',
+          navContact: 'ارتباط',
+          mobAboutContact: 'درباره استودیو و ارتباط',
+          heroTitle: 'جدیدی استودیو',
+          heroSubtitle: 'ساخت ابزارها و نمایشگاه‌های تعاملی، مستقیم در مرورگر.',
+          ctaProjects: 'مشاهده پروژه‌ها',
+          ctaContact: 'در ارتباط بمانیم',
+          sec2Meta: 'پروژه‌های منتخب',
+          sec2Title: 'ویترین کارها',
+          sec2Note: 'دو پروژه زنده که بدون نیاز به نصب یا ثبت‌نام، مستقیم در مرورگر اجرا می‌شوند.',
+          statusLive: 'فعال روی وب',
+          saTitle: 'اطلس علم',
+          saDesc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="latin">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
+          okDesc: 'مجموعه ابزارهای توسعه‌دهندگان و هوش مصنوعی درون‌دستگاهی با اجرای ۱۰۰٪ سمت کاربر (بدون آپلود داده به سرور)، در ۵ دسته‌بندی شامل هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه و محاسبه‌گرها، با پشتیبانی از ۴ زبان از جمله فارسی.',
+          tagInteractive: 'تعاملی',
+          tagScience: 'علمی',
+          tagWeb: 'تحت وب',
+          tagPrivacy: 'حریم خصوصی',
+          btnOpenSite: 'باز کردن سایت',
+          btnDetails: 'مشاهده جزئیات',
+          btnClose: 'بستن',
+          p1Label: 'اصل طراحی',
+          p1Title: 'طراحی تمیز',
+          p1Desc: 'ساختار واضح، کنتراست بالا و دوری از شلوغی اضافی تا تمرکز اصلی روی محتوا و ابزار باقی بماند.',
+          p2Label: 'عملکرد',
+          p2Title: 'سرعت بالا در موبایل',
+          p2Desc: 'بارگذاری سبک، انیمیشن‌های بهینه روی کارت گرافیک و تجربه لمسی روان روی نمایشگرهای کوچک.',
+          p3Label: 'دسترسی‌پذیری',
+          p3Title: 'اجرای مستقیم بدون نصب',
+          p3Desc: 'همه پروژه‌ها مستقیم درون مرورگر اجرا می‌شوند؛ بدون نیاز به نصب نرم‌افزار یا ساخت حساب کاربری.',
+          sec3Meta: 'در ارتباط بمانیم',
+          sec3Title: 'درباره استودیو و تماس',
+          aboutHeading: 'جدیدی استودیو چیست؟',
+          aboutText: 'جدیدی استودیو فضای مستقل برای ساخت و انتشار تجربه‌ها و ابزارهای تعاملی تحت وب است. هدف ساده است: تبدیل ایده‌های علمی و ابزارهای کاربردی روزمره به رابط‌هایی سریع، خوانا و در دسترس برای همه در مرورگر.',
+          emailLabel: 'ایمیل مستقیم',
+          btnCopyEmail: 'کپی ایمیل',
+          btnSendEmail: 'ارسال ایمیل',
+          copiedMsg: 'ایمیل کپی شد.',
+          footerSa: 'اطلس علم (<bdi dir="ltr" class="latin">Science Atlas</bdi>)',
+          footerBrand: 'جدیدی استودیو'
+        },
+        en: {
+          pageTitle: 'Jadidi Studio — Interactive Web Exhibitions & Developer Tools',
+          brandAria: 'Jadidi Studio — Home',
+          brandName: 'Jadidi Studio',
+          navAria: 'Main navigation',
+          themeAria: 'Toggle light and dark theme',
+          menuAria: 'Open menu',
+          closeModalAria: 'Close details',
+          langSwitchAria: 'Switch language to Persian',
+          langSwitchText: 'FA',
+          skipLink: 'Skip to main content',
+          mobHome: 'Home',
+          navProjects: 'Projects',
+          navAbout: 'About',
+          navContact: 'Contact',
+          mobAboutContact: 'About & Contact',
+          heroTitle: 'Jadidi Studio',
+          heroSubtitle: 'Building interactive tools and web exhibitions, directly in the browser.',
+          ctaProjects: 'View Projects',
+          ctaContact: 'Get in Touch',
+          sec2Meta: 'Selected Projects',
+          sec2Title: 'Featured Work',
+          sec2Note: 'Two live projects running directly in the browser with zero installation or sign-up.',
+          statusLive: 'Live on Web',
+          saTitle: 'Science Atlas',
+          saDesc: 'An interactive periodic table featuring 118 elements with a live 0–6000K temperature simulator, 24 interactive human anatomy organs in Normal, X-Ray, and Holo modes, an atomic body composition chart, and a 16-recipe chemical reaction forge.',
+          okDesc: 'A privacy-first developer and on-device AI utility suite running 100% client-side with zero server uploads across 5 categories: AI, data formatters, encoding & security, web & media, and calculators, available in 4 languages including Persian.',
+          tagInteractive: 'Interactive',
+          tagScience: 'Science',
+          tagWeb: 'Web App',
+          tagPrivacy: 'Privacy-First',
+          btnOpenSite: 'Open Site',
+          btnDetails: 'View Details',
+          btnClose: 'Close',
+          p1Label: 'Design Principle',
+          p1Title: 'Clean Design',
+          p1Desc: 'Clear hierarchy, strong contrast, and zero visual clutter so focus stays strictly on the content and tool.',
+          p2Label: 'Performance',
+          p2Title: 'Fast on Mobile',
+          p2Desc: 'Lightweight loading, GPU-safe animations, and responsive touch interactions on small screens.',
+          p3Label: 'Accessibility',
+          p3Title: 'Zero Install',
+          p3Desc: 'Every project runs directly inside the browser with no downloads, installs, or accounts required.',
+          sec3Meta: 'Stay in Touch',
+          sec3Title: 'About & Contact',
+          aboutHeading: 'What is Jadidi Studio?',
+          aboutText: 'Jadidi Studio is an independent space for creating and publishing interactive web experiences and developer tools. The goal is simple: turn scientific ideas and everyday utilities into fast, readable, browser-first interfaces.',
+          emailLabel: 'Direct Email',
+          btnCopyEmail: 'Copy Email',
+          btnSendEmail: 'Send Email',
+          copiedMsg: 'Email copied.',
+          footerSa: 'Science Atlas',
+          footerBrand: 'Jadidi Studio'
+        }
+      };
+
+      var currentLang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'fa';
+      var activeModalKey = null;
+
+      function applyLanguage(lang) {
+        currentLang = (lang === 'en') ? 'en' : 'fa';
+        var dict = I18N[currentLang];
+        document.documentElement.setAttribute('lang', currentLang);
+        document.documentElement.setAttribute('dir', currentLang === 'en' ? 'ltr' : 'rtl');
+        document.title = dict.pageTitle;
+        try { localStorage.setItem('jadidi-lang', currentLang); } catch (e) {}
+
+        var langBtn = document.getElementById('langToggle');
+        if (langBtn) {
+          langBtn.textContent = dict.langSwitchText;
+          langBtn.setAttribute('aria-label', dict.langSwitchAria);
+        }
+        var brandLink = document.getElementById('brandLink');
+        if (brandLink) brandLink.setAttribute('aria-label', dict.brandAria);
+        var navDesk = document.getElementById('navDesktop');
+        if (navDesk) navDesk.setAttribute('aria-label', dict.navAria);
+        var tBtn = document.getElementById('themeToggle');
+        if (tBtn) tBtn.setAttribute('aria-label', dict.themeAria);
+        var mBtn = document.getElementById('menuToggle');
+        if (mBtn) mBtn.setAttribute('aria-label', dict.menuAria);
+        var cBtn = document.getElementById('closeModalBtn');
+        if (cBtn) cBtn.setAttribute('aria-label', dict.closeModalAria);
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            if (key === 'saDesc' || key === 'footerSa') {
+              el.innerHTML = dict[key];
+            } else {
+              el.textContent = dict[key];
+            }
+          }
+        });
+
+        if (activeModalKey && modal && modal.classList.contains('is-open')) {
+          renderModalContent(activeModalKey);
+        }
+      }
+
       var yearEl = document.getElementById('footerYear');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -1648,7 +1861,7 @@
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           function showCopied() {
-            if (feedback) feedback.textContent = 'ایمیل کپی شد.';
+            if (feedback) feedback.textContent = I18N[currentLang].copiedMsg;
             if (copyTimer) clearTimeout(copyTimer);
             copyTimer = setTimeout(function () {
               if (feedback) feedback.textContent = '';
@@ -1676,33 +1889,59 @@
         done();
       }
 
-      /* Project Details Modal */
+      /* Project Details Modal (Bilingual FA / EN, BiDi-safe stacked title) */
       var PROJECTS = {
         'science-atlas': {
           index: 'PRJ — 01 / SCIENCE ATLAS',
-          title: 'اطلس علم',
-          titleEn: 'Science Atlas',
           url: 'https://arazj83.github.io/science_atlas/',
-          desc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
-          features: [
-            'جدول مندلیف تعاملی شامل ۱۱۸ عنصر',
-            'شبیه‌ساز دمای زنده از ۰ تا ۶۰۰۰ کلوین',
-            'آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام',
-            'نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی'
-          ]
+          fa: {
+            title: 'اطلس علم',
+            titleSub: 'Science Atlas',
+            desc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
+            features: [
+              'جدول مندلیف تعاملی شامل ۱۱۸ عنصر',
+              'شبیه‌ساز دمای زنده از ۰ تا ۶۰۰۰ کلوین',
+              'آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام',
+              'نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی'
+            ]
+          },
+          en: {
+            title: 'Science Atlas',
+            titleSub: 'Interactive Periodic Table & Anatomy',
+            desc: 'An interactive web exhibition combining the 118-element periodic table with a live 0–6000K temperature simulator, 24 human anatomy organs across Normal, X-Ray, and Holo modes, an atomic body composition chart, and a 16-recipe chemical reaction forge.',
+            features: [
+              'Interactive periodic table with all 118 elements',
+              'Live temperature simulator from 0 to 6000K',
+              '24 interactive human anatomy organs in Normal, X-Ray, and Holo views',
+              'Atomic body composition chart and 16-recipe chemical reaction forge'
+            ]
+          }
         },
         'openkit': {
           index: 'PRJ — 02 / OPENKIT SUITE',
-          title: 'OpenKit',
-          titleEn: 'OpenKit Suite',
           url: 'https://arazj91.github.io/Openkit/',
-          desc: 'جعبه ابزار سریع، متن‌باز و مبتنی بر حریم خصوصی برای توسعه‌دهندگان که کاملاً داخل مرورگر و بدون آپلود داده روی سرور اجرا می‌شود.',
-          features: [
-            'اجرای ۱۰۰٪ سمت کاربر (Client-Side) بدون آپلود به سرور',
-            'هوش مصنوعی درون‌دستگاهی: حذف پس‌زمینه تصویر، تشخیص متن هوش مصنوعی و خلاصه‌سازی',
-            '۵ دسته‌بندی: هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه، محاسبه‌گرها',
-            'پشتیبانی از ۴ زبان (انگلیسی، فارسی، اسپانیایی، ترکی)، تم روشن/تاریک، علاقه‌مندی‌ها و جستجوی سریع (Ctrl+K)'
-          ]
+          fa: {
+            title: 'OpenKit',
+            titleSub: 'OpenKit Suite',
+            desc: 'جعبه ابزار سریع، متن‌باز و مبتنی بر حریم خصوصی برای توسعه‌دهندگان که کاملاً داخل مرورگر و بدون آپلود داده روی سرور اجرا می‌شود.',
+            features: [
+              'اجرای ۱۰۰٪ سمت کاربر (Client-Side) بدون آپلود به سرور',
+              'هوش مصنوعی درون‌دستگاهی: حذف پس‌زمینه تصویر، تشخیص متن هوش مصنوعی و خلاصه‌سازی',
+              '۵ دسته‌بندی: هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه، محاسبه‌گرها',
+              'پشتیبانی از ۴ زبان (انگلیسی، فارسی، اسپانیایی، ترکی)، تم روشن/تاریک، علاقه‌مندی‌ها و جستجوی سریع (Ctrl+K)'
+            ]
+          },
+          en: {
+            title: 'OpenKit',
+            titleSub: 'Developer & AI Utility Suite',
+            desc: 'A fast, open-source, privacy-first developer toolkit running completely inside the browser with zero server uploads.',
+            features: [
+              '100% client-side execution with zero server uploads',
+              'On-device AI utilities: background remover, text detector, and summarizer',
+              '5 organized categories: AI, data formatters, encoding & security, web & media, and calculators',
+              '4 languages (English, Persian, Spanish, Turkish), light/dark themes, favorites, and Ctrl+K command palette'
+            ]
+          }
         }
       };
 
@@ -1716,43 +1955,49 @@
       var dismissModalBtn = document.getElementById('modalDismissBtn');
       var lastFocused = null;
 
-      function openModal(key) {
-        var data = PROJECTS[key];
-        if (!data || !modal) return;
-        lastFocused = document.activeElement;
-        modalIndex.textContent = data.index;
+      function appendBidiText(el, text) {
+        if (currentLang === 'en') {
+          el.appendChild(document.createTextNode(text));
+          return;
+        }
+        var tokenRe = /(0–6000K|X-Ray|Science Atlas|OpenKit|Client-Side|Ctrl\+K|jadidiaraz04@gmail\.com)/g;
+        var last = 0;
+        var m;
+        while ((m = tokenRe.exec(text)) !== null) {
+          if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var bdi = document.createElement('bdi');
+          bdi.setAttribute('dir', 'ltr');
+          bdi.className = 'latin';
+          bdi.textContent = m[0];
+          el.appendChild(bdi);
+          last = tokenRe.lastIndex;
+        }
+        if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+      }
+
+      function renderModalContent(key) {
+        var proj = PROJECTS[key];
+        if (!proj) return;
+        var data = proj[currentLang] || proj.fa;
+        modalIndex.textContent = proj.index;
         modalTitle.innerHTML = '';
-        var tFa = document.createElement('span');
-        tFa.textContent = data.title;
-        modalTitle.appendChild(tFa);
-        if (data.titleEn && data.titleEn !== data.title) {
-          var tEn = document.createElement('span');
-          tEn.setAttribute('dir', 'ltr');
-          tEn.className = 'bento-card__en';
-          tEn.style.fontSize = '0.58em';
-          tEn.style.fontWeight = '500';
-          tEn.style.unicodeBidi = 'isolate';
-          tEn.textContent = data.titleEn;
-          modalTitle.appendChild(tEn);
+        var stack = document.createElement('span');
+        stack.className = 'modal-title-stack';
+        var tMain = document.createElement('span');
+        tMain.textContent = data.title;
+        stack.appendChild(tMain);
+        if (data.titleSub) {
+          var tSub = document.createElement('span');
+          tSub.className = 'modal-title-sub';
+          tSub.setAttribute('dir', 'ltr');
+          tSub.textContent = data.titleSub;
+          stack.appendChild(tSub);
         }
-        function appendBidiText(el, text) {
-          var tokenRe = /(0–6000K|X-Ray|Science Atlas|OpenKit|Openkit|Client-Side|Ctrl\+K|jadidiaraz04@gmail\.com|\b\d+\s*[–-]\s*\d+\s*K\b)/g;
-          var last = 0;
-          var m;
-          while ((m = tokenRe.exec(text)) !== null) {
-            if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
-            var bdi = document.createElement('bdi');
-            bdi.setAttribute('dir', 'ltr');
-            bdi.className = 'latin';
-            bdi.textContent = m[0];
-            el.appendChild(bdi);
-            last = tokenRe.lastIndex;
-          }
-          if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
-        }
+        modalTitle.appendChild(stack);
+
         modalDesc.textContent = '';
         appendBidiText(modalDesc, data.desc);
-        modalVisit.href = data.url;
+        modalVisit.href = proj.url;
         modalFeatures.innerHTML = '';
         data.features.forEach(function (item, i) {
           var li = document.createElement('li');
@@ -1765,6 +2010,13 @@
           li.appendChild(txt);
           modalFeatures.appendChild(li);
         });
+      }
+
+      function openModal(key) {
+        if (!PROJECTS[key] || !modal) return;
+        activeModalKey = key;
+        lastFocused = document.activeElement;
+        renderModalContent(key);
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -1773,6 +2025,7 @@
 
       function closeModal() {
         if (!modal || !modal.classList.contains('is-open')) return;
+        activeModalKey = null;
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
@@ -2065,6 +2318,14 @@
         renderer.render(scene, camera);
         startLoop();
       }
+
+      var langToggleBtn = document.getElementById('langToggle');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', function () {
+          applyLanguage(currentLang === 'fa' ? 'en' : 'fa');
+        });
+      }
+      applyLanguage(currentLang);
 
       if (document.readyState === 'complete') {
         initHero3D();
