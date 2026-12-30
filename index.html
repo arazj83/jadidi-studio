@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="جدیدی استودیو | Jadidi Studio">
   <!-- اگر سایت روی دامنه اختصاصی یا زیرمسیر دیگری منتشر می‌شود، آدرس زیر را جایگزین کنید -->
-  <link rel="canonical" href="https://arazj83.github.io/">
+  <link rel="canonical" href="https://arazj83.github.io/jadidi-studio/">
 
   <!-- Open Graph (Persian) -->
   <meta property="og:locale" content="fa_IR">
@@ -18,15 +18,17 @@
   <meta property="og:site_name" content="جدیدی استودیو | Jadidi Studio">
   <meta property="og:title" content="جدیدی استودیو | Jadidi Studio — ابزارها و نمایشگاه‌های تعاملی تحت وب">
   <meta property="og:description" content="ساخت ابزارها و نمایشگاه‌های تعاملی مستقیم در مرورگر: اطلس علم (Science Atlas) و OpenKit.">
-  <meta property="og:url" content="https://arazj83.github.io/">
+  <meta property="og:url" content="https://arazj83.github.io/jadidi-studio/">
+  <meta property="og:image" content="https://arazj83.github.io/jadidi-studio/logo.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="جدیدی استودیو | Jadidi Studio">
   <meta name="twitter:description" content="ساخت ابزارها و نمایشگاه‌های تعاملی مستقیم در مرورگر: اطلس علم و OpenKit.">
 
-  <!-- Inline Favicon SVG -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111110'/%3E%3Crect x='14' y='14' width='36' height='36' fill='none' stroke='%23F5F4F0' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23C84323'/%3E%3C/svg%3E">
+  <!-- Site Favicon -->
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
 
   <!-- Fonts: Vazirmatn + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,10 +42,10 @@
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://arazj83.github.io/#organization",
+        "@id": "https://arazj83.github.io/jadidi-studio/#organization",
         "name": "جدیدی استودیو",
         "alternateName": "Jadidi Studio",
-        "url": "https://arazj83.github.io/",
+        "url": "https://arazj83.github.io/jadidi-studio/",
         "email": "mailto:jadidiaraz04@gmail.com",
         "description": "ساخت ابزارها و نمایشگاه‌های تعاملی مستقیم در مرورگر.",
         "contactPoint": {
@@ -59,12 +61,12 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://arazj83.github.io/#website",
-        "url": "https://arazj83.github.io/",
+        "@id": "https://arazj83.github.io/jadidi-studio/#website",
+        "url": "https://arazj83.github.io/jadidi-studio/",
         "name": "جدیدی استودیو | Jadidi Studio",
         "inLanguage": "fa-IR",
         "publisher": {
-          "@id": "https://arazj83.github.io/#organization"
+          "@id": "https://arazj83.github.io/jadidi-studio/#organization"
         },
         "hasPart": [
           {
@@ -304,31 +306,23 @@
       padding-block: 0.25rem;
     }
 
-    .brand__mark {
-      width: 28px;
-      height: 28px;
+    .brand__logo {
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--border-strong);
-      position: relative;
-      transition: transform 0.35s var(--ease-spring), border-color 0.18s var(--ease-mech);
+      display: block;
+      object-fit: contain;
+      border-radius: 6px;
+      transition: transform 0.3s var(--ease-spring), background-color 0.2s var(--ease-mech);
     }
 
-    .brand__mark::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      transition: transform 0.35s var(--ease-spring);
+    html[data-theme="dark"] .brand__logo {
+      background: #F4F2EC;
+      padding: 3px;
     }
 
-    .brand:hover .brand__mark {
-      border-color: var(--accent);
-    }
-
-    .brand:hover .brand__mark::after {
-      transform: scale(1.25) rotate(45deg);
+    .brand:hover .brand__logo {
+      transform: scale(1.06);
     }
 
     .brand__text {
@@ -1190,7 +1184,7 @@
         transform: none;
         transition: none;
       }
-      .btn, .bento-card, .principle-card, .modal-panel, .modal-backdrop, .mobile-drawer, .brand__mark, .brand__mark::after, .icon-btn, .site-header {
+      .btn, .bento-card, .principle-card, .modal-panel, .modal-backdrop, .mobile-drawer, .brand__logo, .icon-btn, .site-header {
         transition: none !important;
         transform: none !important;
       }
@@ -1213,7 +1207,7 @@
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a href="#top" class="brand" aria-label="جدیدی استودیو — صفحه اصلی">
-        <span class="brand__mark" aria-hidden="true"></span>
+        <img src="./logo.png" alt="لوگوی جدیدی استودیو" class="brand__logo" width="34" height="34" decoding="async">
         <span class="brand__text">
           <span class="brand__fa">جدیدی استودیو</span>
           <span class="brand__en">JADIDI STUDIO</span>
