@@ -5,18 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F4F0" id="theme-color-meta">
 
-  <title>جدیدی استودیو | Jadidi Studio — ابزارها و نمایشگاه‌های تعاملی تحت وب</title>
-  <meta name="description" content="جدیدی استودیو (Jadidi Studio) پورتفولیو و ویترین رسمی پروژه‌های تعاملی تحت وب از جمله اطلس علم (Science Atlas) و جعبه ابزار توسعه‌دهندگان OpenKit — سریع، دقیق و بدون نیاز به نصب.">
+  <title>جدیدی استودیو | Jadidi Studio</title>
+  <meta name="description" content="جدیدی استودیو (Jadidi Studio) ویترین پروژه‌های تعاملی تحت وب، شامل اطلس علم (Science Atlas) و جعبه ابزار توسعه‌دهندگان OpenKit. سریع، دقیق و بدون نیاز به نصب.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="جدیدی استودیو | Jadidi Studio">
-  <!-- اگر سایت روی دامنه اختصاصی یا زیرمسیر دیگری منتشر می‌شود، آدرس زیر را جایگزین کنید -->
   <link rel="canonical" href="https://arazj83.github.io/jadidi-studio/">
 
-  <!-- Open Graph (Persian) -->
+  <!-- Open Graph -->
   <meta property="og:locale" content="fa_IR">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="جدیدی استودیو | Jadidi Studio">
-  <meta property="og:title" content="جدیدی استودیو | Jadidi Studio — ابزارها و نمایشگاه‌های تعاملی تحت وب">
+  <meta property="og:title" content="جدیدی استودیو | Jadidi Studio">
   <meta property="og:description" content="ساخت ابزارها و نمایشگاه‌های تعاملی مستقیم در مرورگر: اطلس علم (Science Atlas) و OpenKit.">
   <meta property="og:url" content="https://arazj83.github.io/jadidi-studio/">
   <meta property="og:image" content="https://arazj83.github.io/jadidi-studio/logo.png">
@@ -30,10 +29,10 @@
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
 
-  <!-- Fonts: Vazirmatn + JetBrains Mono -->
+  <!-- Fonts: Vazirmatn (FA) + Plus Jakarta Sans (EN) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -91,7 +90,7 @@
   }
   </script>
 
-  <!-- Prevent theme flash -->
+  <!-- Prevent theme/language flash -->
   <script>
     (function () {
       try {
@@ -100,65 +99,83 @@
         var theme = saved || (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0C0B' : '#F5F4F0');
         var savedLang = localStorage.getItem('jadidi-lang');
         if (savedLang === 'en' || savedLang === 'fa') {
           document.documentElement.setAttribute('lang', savedLang);
           document.documentElement.setAttribute('dir', savedLang === 'en' ? 'ltr' : 'rtl');
         }
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0C0B' : '#F5F4F0');
       } catch (e) {}
     })();
   </script>
 
   <style>
     /* =====================================================================
-       Design System: Editorial 9 Rules + Swiss Brutalist + Bento UI +
-       Apple Spatial UI (desktop-only glass) + Scrollytelling + Persian RTL
+       Jadidi Studio Editorial System
+       8px spacing scale, paper/ink palette + single brick red accent,
+       zero nested card borders, zero heavy shadows, crisp hairline rules.
        ===================================================================== */
     :root {
       --bg: #F5F4F0;
-      --surface: #FFFFFF;
-      --surface-soft: #ECEAE3;
-      --surface-glass: rgba(245, 244, 240, 0.78);
-      --modal-glass: rgba(255, 255, 255, 0.88);
-      --text: #111110;
-      --text-muted: #524F49;
-      --border: rgba(17, 17, 16, 0.14);
-      --border-strong: rgba(17, 17, 16, 0.86);
+      --bg-tint: #EEEDE7;
+      --surface: #FAF9F6;
+      --surface-soft: #EDEBE4;
+      --text: #141413;
+      --text-muted: #58554E;
+      --text-subtle: #6E6A62;
+      --line: rgba(20, 20, 19, 0.12);
+      --line-strong: rgba(20, 20, 19, 0.28);
       --accent: #C84323;
-      --accent-soft: rgba(200, 67, 35, 0.10);
-      --accent-ink: #FFFFFF;
-      --invert-bg: #111110;
+      --accent-soft: rgba(200, 67, 35, 0.08);
+      --accent-cool: #3B6EA5;
+      --accent-ink: #FAF9F6;
+      --invert-bg: #141413;
       --invert-ink: #F5F4F0;
-      --shadow-spatial: 0 24px 70px rgba(17, 17, 16, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --grain-opacity: 0.032;
 
-      --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Vazirmatn', system-ui, sans-serif;
-      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-mech: cubic-bezier(0.2, 0, 0, 1);
-      --container: min(1320px, calc(100% - 2rem));
+      --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-en: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-sans: var(--font-fa);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 180ms;
+      --dur-med: 240ms;
+      --dur-slow: 280ms;
+
+      --container: min(1240px, calc(100% - 48px));
       --header-h: 72px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --radius: 12px;
       --radius-sm: 8px;
+    }
+
+    html[lang="en"] {
+      --font-sans: var(--font-en);
     }
 
     html[data-theme="dark"] {
       --bg: #0C0C0B;
-      --surface: #141412;
-      --surface-soft: #1C1C19;
-      --surface-glass: rgba(12, 12, 11, 0.78);
-      --modal-glass: rgba(20, 20, 18, 0.88);
-      --text: #F4F2EC;
-      --text-muted: #A9A49B;
-      --border: rgba(244, 242, 236, 0.15);
-      --border-strong: rgba(244, 242, 236, 0.88);
-      --accent: #EA6444;
-      --accent-soft: rgba(234, 100, 68, 0.14);
+      --bg-tint: #121210;
+      --surface: #131311;
+      --surface-soft: #191916;
+      --text: #F2F0EA;
+      --text-muted: #AAA59B;
+      --text-subtle: #8C877E;
+      --line: rgba(242, 240, 234, 0.12);
+      --line-strong: rgba(242, 240, 234, 0.28);
+      --accent: #E25E3F;
+      --accent-soft: rgba(226, 94, 63, 0.11);
+      --accent-cool: #6B9ED4;
       --accent-ink: #0C0C0B;
-      --invert-bg: #F4F2EC;
+      --invert-bg: #F2F0EA;
       --invert-ink: #0C0C0B;
-      --shadow-spatial: 0 28px 80px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(244, 242, 236, 0.14);
+      --grain-opacity: 0.038;
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --container: calc(100% - 32px);
+        --header-h: 64px;
+      }
     }
 
     *, *::before, *::after {
@@ -166,7 +183,6 @@
     }
 
     html {
-      /* Native instant scrolling — no CSS smooth-scroll conflict */
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
@@ -181,27 +197,43 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.7;
+      line-height: 1.75;
       overflow-x: clip;
-      transition: background-color 0.25s var(--ease-mech), color 0.25s var(--ease-mech);
+      position: relative;
+      transition: background-color var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
     }
 
-    /* Strict Persian Typography & BiDi Rules */
-    h1, h2, h3, h4, h5, h6,
-    p, a, button, span, li, label {
+    /* Ultra-subtle archival paper grain overlay (zero pointer interference) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* Persian typography discipline: zero tracking everywhere in FA */
+    h1, h2, h3, h4, p, a, button, span, li, label {
       letter-spacing: 0;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3 {
+      letter-spacing: -0.025em;
     }
 
-    .latin {
-      font-family: var(--font-mono);
+    .bidi-ltr {
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
 
     input, textarea, select {
@@ -219,6 +251,7 @@
       color: inherit;
       background: none;
       border: 0;
+      padding: 0;
       cursor: pointer;
     }
 
@@ -229,30 +262,35 @@
 
     .skip-link {
       position: fixed;
-      top: -100px;
-      inset-inline-start: 1rem;
-      z-index: 200;
+      top: -96px;
+      inset-inline-start: 16px;
+      z-index: 300;
       background: var(--invert-bg);
       color: var(--invert-ink);
-      padding: 0.65rem 1rem;
+      padding: 8px 16px;
+      font-size: 0.9rem;
       font-weight: 600;
-      border: 1px solid var(--border-strong);
-      transition: top 0.15s var(--ease-mech);
+      border-radius: var(--radius-sm);
+      transition: transform var(--dur-fast) var(--ease-out);
     }
 
     .skip-link:focus {
-      top: 1rem;
+      transform: translateY(112px);
     }
 
-    /* Scroll Progress Bar (Scrollytelling) */
+    .wrap {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    /* Hairline Reading Progress */
     .scroll-progress {
       position: fixed;
       top: 0;
       inset-inline-start: 0;
       inset-inline-end: 0;
       height: 2px;
-      z-index: 120;
-      background: transparent;
+      z-index: 150;
       pointer-events: none;
     }
 
@@ -260,38 +298,32 @@
       width: 100%;
       height: 100%;
       background: var(--accent);
-      transform-origin: right center;
       transform: scaleX(0);
+      transform-origin: right center;
     }
 
-    .scroll-progress__bar.is-scrolling {
-      will-change: transform;
+    html[dir="ltr"] .scroll-progress__bar {
+      transform-origin: left center;
     }
 
-    /* Container */
-    .wrap {
-      width: var(--container);
-      margin-inline: auto;
-    }
-
-    /* Header (solid on mobile, frosted glass on desktop only) */
+    /* Header */
     .site-header {
       position: fixed;
       top: 0;
       inset-inline-start: 0;
       inset-inline-end: 0;
-      z-index: 100;
+      z-index: 120;
       height: var(--header-h);
       background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.25s var(--ease-mech), border-color 0.25s var(--ease-mech);
+      border-bottom: 1px solid var(--line);
+      transition: background-color var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out);
     }
 
     @media (min-width: 1025px) and (pointer: fine) {
       .site-header {
-        background: var(--surface-glass);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
     }
 
@@ -300,120 +332,150 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 24px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 12px;
       min-height: 44px;
-      padding-block: 0.25rem;
+    }
+
+    /* Logo sits cleanly on paper in light mode, seamless soft warm base in dark mode */
+    .brand__logo-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+    }
+
+    html[data-theme="dark"] .brand__logo-wrap {
+      background: #ECEAE3;
+      padding: 4px;
     }
 
     .brand__logo {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
+      width: 100%;
+      height: 100%;
       display: block;
       object-fit: contain;
-      border-radius: 6px;
-      transition: transform 0.3s var(--ease-spring), background-color 0.2s var(--ease-mech);
     }
 
-    html[data-theme="dark"] .brand__logo {
-      background: #E8E5DD;
-      border: 1px solid rgba(244, 242, 236, 0.22);
-      padding: 3px;
-    }
-
-    .brand:hover .brand__logo {
-      transform: scale(1.06);
+    @media (hover: hover) and (pointer: fine) {
+      .brand:hover .brand__logo-wrap {
+        transform: scale(1.04);
+      }
     }
 
     .brand__text {
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
-    .brand__fa {
-      font-size: 1rem;
+    .brand__name {
+      font-size: 0.96rem;
       font-weight: 800;
+      color: var(--text);
     }
 
-    .brand__en {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
+    .brand__sub {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-subtle);
       direction: ltr;
       unicode-bidi: isolate;
       margin-top: 2px;
     }
 
+    html[lang="en"] .brand__sub {
+      display: none;
+    }
+
     .nav-desktop {
       display: none;
       align-items: center;
-      gap: 0.25rem;
+      gap: 32px;
     }
 
     .nav-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      min-width: 40px;
       min-height: 40px;
-      padding: 0.4rem 0.85rem;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--text-muted);
-      border: 1px solid transparent;
-      transition: color 0.14s var(--ease-mech), background-color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech);
+      transition: color var(--dur-fast) var(--ease-out);
     }
 
-    .nav-link:hover {
-      color: var(--invert-ink);
-      background: var(--invert-bg);
-      border-color: var(--invert-bg);
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      bottom: 6px;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--dur-med) var(--ease-out);
     }
 
-    .nav-link__idx {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-    }
-
-    .nav-link:hover .nav-link__idx {
-      color: var(--invert-ink);
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        color: var(--text);
+      }
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 8px;
     }
 
     .icon-btn {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      transition: background-color 0.14s var(--ease-mech), color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech), transform 0.25s var(--ease-spring);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
     }
 
-    .icon-btn:hover {
-      background: var(--invert-bg);
-      color: var(--invert-ink);
-      border-color: var(--invert-bg);
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:hover {
+        color: var(--text);
+        background: var(--surface-soft);
+        border-color: var(--line);
+      }
     }
 
     .icon-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
+    }
+
+    .lang-btn {
+      width: auto;
+      min-width: 44px;
+      padding-inline: 12px;
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      border: 1px solid var(--line);
     }
 
     .theme-icon-sun { display: none; }
@@ -440,14 +502,14 @@
       top: var(--header-h);
       inset-inline-start: 0;
       inset-inline-end: 0;
-      z-index: 99;
+      z-index: 110;
       background: var(--bg);
-      border-bottom: 1px solid var(--border-strong);
-      padding: 1rem 1rem 1.5rem;
-      transform: translateY(-120%);
+      border-bottom: 1px solid var(--line-strong);
+      padding-block: 8px 24px;
+      transform: translateY(-12px);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.35s var(--ease-spring), opacity 0.25s var(--ease-mech);
+      transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
     }
 
     .mobile-drawer.is-open {
@@ -457,8 +519,6 @@
     }
 
     .mobile-drawer__list {
-      display: flex;
-      flex-direction: column;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -468,352 +528,339 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 52px;
-      padding-inline: 0.25rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 1.05rem;
+      min-height: 48px;
+      font-size: 1rem;
       font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--line);
+      transition: color var(--dur-fast) var(--ease-out);
     }
 
     .mobile-drawer__link:last-child {
       border-bottom: 0;
     }
 
-    /* Sections */
+    .mobile-drawer__link:active {
+      color: var(--accent);
+    }
+
+    /* Main Layout Rhythm (generous editorial whitespace) */
     main {
       padding-top: var(--header-h);
     }
 
     .section {
-      border-bottom: 1px solid var(--border);
-      padding-block: clamp(4.5rem, 9vw, 8.5rem);
-      position: relative;
+      padding-block: clamp(64px, 10vw, 128px);
+      border-bottom: 1px solid var(--line);
     }
 
     .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding-bottom: 1.75rem;
-      margin-bottom: clamp(2rem, 4vw, 3.25rem);
-      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-bottom: 32px;
+      margin-bottom: clamp(40px, 6vw, 64px);
+      border-bottom: 1px solid var(--line);
+      align-items: end;
     }
 
-    .section-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 0.65rem;
+    @media (min-width: 860px) {
+      .section-head {
+        grid-template-columns: 1fr auto;
+        gap: 48px;
+      }
     }
 
-    .section-num {
-      color: var(--accent);
+    .section-kicker {
+      font-size: 0.84rem;
       font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
     .section-title {
       margin: 0;
-      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
       font-weight: 800;
-      line-height: 1.12;
+      line-height: 1.18;
+      color: var(--text);
     }
 
     .section-note {
       margin: 0;
-      max-width: 44ch;
+      max-width: 38ch;
       font-size: 0.96rem;
       color: var(--text-muted);
+      line-height: 1.8;
     }
 
-    /* Hero Section (01) */
+    /* =====================================================================
+       Hero Section + Interactive Hairline Isometric Figure
+       ===================================================================== */
     .hero {
-      min-height: clamp(500px, 74vh, 720px);
-      display: flex;
-      align-items: center;
-      padding-block: clamp(3rem, 7vw, 6rem);
-      border-bottom: 1px solid var(--border);
+      padding-block: clamp(48px, 8vw, 104px);
+      border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
     }
 
+    /* Whisper-subtle architectural vertical grid lines behind hero */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+      background-size: 25% 100%;
+      opacity: 0.35;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+    }
+
     .hero-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr;
-      gap: clamp(2.5rem, 5vw, 4rem);
+      gap: 48px;
       align-items: center;
     }
 
     @media (min-width: 960px) {
       .hero-grid {
-        grid-template-columns: 1.18fr 0.82fr;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 64px;
       }
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-eyebrow__dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent);
-      border-radius: 50%;
-      flex-shrink: 0;
+    .hero-kicker {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 16px;
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(3rem, 8.2vw, 6.8rem);
+      font-size: clamp(2.8rem, 7.2vw, 5.75rem);
       font-weight: 900;
-      line-height: 1.06;
+      line-height: 1.08;
       color: var(--text);
     }
 
     .hero-subtitle {
-      margin: 1.5rem 0 0;
+      margin: 24px 0 0;
       max-width: 34ch;
-      font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
       font-weight: 400;
-      line-height: 1.6;
+      line-height: 1.75;
       color: var(--text-muted);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 2.5rem;
+      align-items: center;
+      gap: 16px 32px;
+      margin-top: 40px;
     }
 
-    /* Swiss Brutalist Buttons */
-    .btn {
+    /* Editorial Button Hierarchy: 1 Bold Primary + 1 Clean Text/Underline Secondary */
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      min-width: 40px;
+      gap: 10px;
       min-height: 48px;
-      padding: 0.75rem 1.4rem;
-      font-size: 0.96rem;
+      padding: 0 24px;
+      border-radius: var(--radius-sm);
+      background: var(--invert-bg);
+      color: var(--invert-ink);
+      font-size: 0.95rem;
       font-weight: 600;
-      border: 1px solid var(--border-strong);
-      transition: background-color 0.14s var(--ease-mech), color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech), transform 0.28s var(--ease-spring);
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
       white-space: nowrap;
     }
 
-    .btn:active {
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+    }
+
+    .btn-primary:active {
       transform: translateY(1px) scale(0.985);
     }
 
-    .btn--primary {
-      background: var(--invert-bg);
-      color: var(--invert-ink);
-      border-color: var(--invert-bg);
-    }
-
-    .btn--primary:hover {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    .btn--ghost {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .btn--ghost:hover {
-      background: var(--invert-bg);
-      color: var(--invert-ink);
-    }
-
-    .btn--sm {
-      min-height: 42px;
-      padding: 0.55rem 1rem;
-      font-size: 0.88rem;
-    }
-
-    /* Hero 3D Stage */
-    .hero-stage {
+    .btn-link {
       position: relative;
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      max-width: 440px;
-      margin-inline: auto;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding-block: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+      white-space: nowrap;
     }
 
-    .hero-stage__canvas {
+    .btn-link::after {
+      content: "";
       position: absolute;
-      inset: 0;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      bottom: 8px;
+      height: 1px;
+      background: var(--line-strong);
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-med) var(--ease-out);
+    }
+
+    .btn-link svg {
+      transition: transform var(--dur-med) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-link:hover {
+        color: var(--accent);
+      }
+      .btn-link:hover::after {
+        background: var(--accent);
+      }
+      .btn-link:hover svg {
+        transform: translateY(-1px);
+      }
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Hero Hairline Figure Stage (frameless directly on paper canvas) */
+    .hero-figure {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      max-width: 500px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .iso-stage {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 5 / 4;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: crosshair;
+      border-radius: var(--radius);
+    }
+
+    .iso-canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    .hero-stage__fallback {
-      width: 68%;
-      height: 68%;
+    .iso-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .iso-layer-btn {
       position: relative;
-      z-index: 1;
-      transition: opacity 0.35s var(--ease-mech);
+      min-height: 36px;
+      padding: 4px 2px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      transition: color var(--dur-fast) var(--ease-out);
     }
 
-    .hero-stage.is-webgl .hero-stage__fallback {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .hero-stage__label {
-      position: absolute;
-      left: 1rem;
-      bottom: 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      direction: ltr;
-      unicode-bidi: isolate;
-      pointer-events: none;
-    }
-
-    .hero-stage__coord {
-      position: absolute;
-      right: 1rem;
-      top: 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-      direction: ltr;
-      unicode-bidi: isolate;
-      pointer-events: none;
-    }
-
-    .hero-stage__cross {
-      position: absolute;
-      left: 1rem;
-      top: 0.85rem;
-      width: 10px;
-      height: 10px;
-      pointer-events: none;
-    }
-
-    .hero-stage__cross::before,
-    .hero-stage__cross::after {
+    .iso-layer-btn::after {
       content: "";
       position: absolute;
-      background: var(--border-strong);
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--dur-med) var(--ease-out);
     }
 
-    .hero-stage__cross::before {
-      width: 10px;
-      height: 1px;
-      top: 4.5px;
-      left: 0;
-    }
-
-    .hero-stage__cross::after {
-      width: 1px;
-      height: 10px;
-      top: 0;
-      left: 4.5px;
-    }
-
-    /* Bento Grid (02 — Selected Projects) */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      align-items: stretch;
-    }
-
-    @media (min-width: 768px) {
-      .bento-grid {
-        grid-template-columns: repeat(12, 1fr);
-        gap: 1.5rem;
-      }
-      .bento-span-6 { grid-column: span 6; }
-      .bento-span-4 { grid-column: span 4; }
-    }
-
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      position: relative;
-      transition: border-color 0.2s var(--ease-mech), transform 0.4s var(--ease-spring), background-color 0.25s var(--ease-mech);
-    }
-
-    .bento-card:hover,
-    .bento-card:active {
-      will-change: transform;
-      border-color: var(--border-strong);
-      transform: translateY(-3px);
-    }
-
-    .bento-card__top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.15rem;
-      margin-bottom: 1.35rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .bento-card__index {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+    .iso-layer-btn.is-active {
       color: var(--accent);
       font-weight: 600;
     }
 
-    .bento-card__status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
+    .iso-layer-btn.is-active::after {
+      transform: scaleX(1);
     }
 
-    .bento-card__status::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
+    @media (hover: hover) and (pointer: fine) {
+      .iso-layer-btn:hover {
+        color: var(--text);
+      }
+      .iso-layer-btn.is-active:hover {
+        color: var(--accent);
+      }
     }
 
+    /* =====================================================================
+       Projects Showcase (Editorial unframed panels with interactive miniatures)
+       ===================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 64px;
+    }
+
+    @media (min-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 48px;
+      }
+    }
+
+    .project-item {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+      transition: border-color var(--dur-med) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .project-item:hover {
+        border-color: var(--line-strong);
+      }
+    }
+
+    /* Unframed miniature illustration panel directly on soft paper surface */
     .project-visual {
       width: 100%;
-      aspect-ratio: 16 / 7;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      margin-bottom: 1.5rem;
-      display: grid;
-      place-items: center;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-tint);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
       overflow: hidden;
       position: relative;
+      transition: background-color var(--dur-med) var(--ease-out);
     }
 
     .project-visual svg {
@@ -822,213 +869,344 @@
       display: block;
     }
 
-    .bento-card__title-row {
+    /* Science Atlas Interactive Micro-Motion */
+    .sa-orbit-a,
+    .sa-orbit-b,
+    .sa-electron-a,
+    .sa-electron-b,
+    .sa-wave-warm,
+    .sa-wave-cool,
+    .sa-active-cell {
+      transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+    }
+
+    .sa-orbit-a { transform-origin: 416px 140px; }
+    .sa-orbit-b { transform-origin: 416px 140px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .project-item:hover .sa-orbit-a {
+        transform: rotate(-8deg) scale(1.04);
+      }
+      .project-item:hover .sa-orbit-b {
+        transform: rotate(10deg) scale(1.04);
+      }
+      .project-item:hover .sa-electron-a {
+        transform: translate(12px, -6px);
+      }
+      .project-item:hover .sa-electron-b {
+        transform: translate(-10px, 8px);
+      }
+      .project-item:hover .sa-wave-warm {
+        transform: translateX(8px);
+        opacity: 1;
+      }
+      .project-item:hover .sa-wave-cool {
+        transform: translateX(-8px);
+        opacity: 0.9;
+      }
+      .project-item:hover .sa-active-cell {
+        opacity: 1;
+      }
+    }
+
+    /* OpenKit Interactive Modular Tool Blocks */
+    .ok-block {
+      transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .project-item:hover .ok-block-1 { transform: translate(-8px, -6px); }
+      .project-item:hover .ok-block-2 { transform: translate(8px, -6px); }
+      .project-item:hover .ok-block-3 { transform: translate(-6px, 6px); }
+      .project-item:hover .ok-block-4 { transform: translate(6px, 6px); }
+      .project-item:hover .ok-block-core { transform: translateY(-4px); }
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .project-category {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+
+    .project-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-title-row {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 0.5rem 1rem;
-      margin-bottom: 0.85rem;
+      gap: 8px 16px;
+      margin-bottom: 16px;
     }
 
-    .bento-card__title {
+    .project-title {
       margin: 0;
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
       font-weight: 800;
       line-height: 1.2;
+      color: var(--text);
     }
 
-    .bento-card__en {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .project-en-sub {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-subtle);
       direction: ltr;
       unicode-bidi: isolate;
     }
 
-    .bento-card__desc {
-      margin: 0 0 1.35rem;
-      font-size: 0.96rem;
-      line-height: 1.8;
-      color: var(--text-muted);
+    html[lang="en"] .project-en-sub {
+      display: none;
     }
 
-    .tag-row {
+    .project-desc {
+      margin: 0 0 24px;
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+
+    .project-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.75rem;
+      gap: 8px;
+      margin-bottom: 32px;
     }
 
     .tag {
       display: inline-flex;
       align-items: center;
-      padding: 0.25rem 0.7rem;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      font-size: 0.8rem;
       font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .project-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 28px;
+    }
+
+    /* =====================================================================
+       Principles: Asymmetric Typographic Row with Thin Vertical Hairlines
+       (Zero card boxes)
+       ===================================================================== */
+    .principles-row {
+      margin-top: clamp(56px, 8vw, 96px);
+      padding-top: clamp(40px, 6vw, 56px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 860px) {
+      .principles-row {
+        grid-template-columns: 1.2fr 1fr 0.95fr;
+        gap: 0;
+      }
+    }
+
+    .principle-col {
+      padding-block: 8px;
+    }
+
+    .principle-col + .principle-col {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 860px) {
+      .principle-col {
+        padding-block: 8px;
+        padding-inline-end: 32px;
+      }
+      .principle-col + .principle-col {
+        padding-top: 8px;
+        border-top: 0;
+        padding-inline-start: 32px;
+        border-inline-start: 1px solid var(--line);
+      }
+      .principle-col:last-child {
+        padding-inline-end: 0;
+      }
+    }
+
+    .principle-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .principle-title {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.3;
       color: var(--text);
     }
 
-    .bento-card__actions {
-      margin-top: auto;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .bento-card__actions .btn {
-      flex: 1 1 140px;
-    }
-
-    /* Principle Cards (Balanced Row 2: 3 × 4 cols = 12 cols) */
-    .principle-card {
-      padding: 1.65rem 1.75rem;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .principle-card:hover {
-      background: var(--surface);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .principle-card__head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-
-    .principle-card__num {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .principle-card__icon {
-      color: var(--text-muted);
-      width: 20px;
-      height: 20px;
-    }
-
-    .principle-card__title {
-      margin: 0 0 0.5rem;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .principle-card__desc {
+    .principle-desc {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      line-height: 1.8;
       color: var(--text-muted);
-      line-height: 1.7;
+      max-width: 36ch;
     }
 
-    /* About & Contact (03) */
+    /* =====================================================================
+       About & Invitation Contact Section
+       ===================================================================== */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
-      align-items: stretch;
+      gap: 48px;
+      align-items: start;
     }
 
     @media (min-width: 860px) {
       .contact-grid {
-        grid-template-columns: 1fr 1.1fr;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 64px;
+        align-items: center;
       }
     }
 
-    .about-card,
-    .email-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: clamp(1.75rem, 3.5vw, 2.5rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .about-card__title {
-      margin: 0 0 0.75rem;
-      font-size: 1.35rem;
+    .about-heading {
+      margin: 0 0 16px;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
       font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
     }
 
-    .about-card__text {
-      margin: 0;
+    .about-text {
+      margin: 0 0 24px;
       font-size: 1rem;
       line-height: 1.9;
       color: var(--text-muted);
       max-width: 48ch;
     }
 
-    .about-card__meta {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
+    .about-pillars {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem 2rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      gap: 8px 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-subtle);
     }
 
-    .email-card__label {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+    /* Clean Invitation Card (no heavy shadow, subtle warm paper tint) */
+    .invite-card {
+      background: var(--surface-soft);
+      border-radius: var(--radius);
+      border-top: 2px solid var(--accent);
+      padding: clamp(32px, 5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .invite-label {
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--accent);
-      font-weight: 600;
     }
 
-    .email-card__address {
+    .invite-email {
       display: block;
-      margin: 0.65rem 0 0;
-      font-family: var(--font-mono);
-      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
-      font-weight: 600;
+      margin: 8px 0 0;
+      font-family: var(--font-en);
+      font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+      font-weight: 700;
       color: var(--text);
       direction: ltr;
       unicode-bidi: isolate;
+      word-break: break-word;
       text-align: start;
-      word-break: break-all;
     }
 
-    .email-card__actions {
+    html[dir="rtl"] .invite-email {
+      text-align: right;
+    }
+
+    html[dir="ltr"] .invite-email {
+      text-align: left;
+    }
+
+    .invite-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .invite-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
+      align-items: center;
+      gap: 16px 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
     }
 
-    .email-card__actions .btn {
-      flex: 1 1 150px;
+    .copy-btn {
+      min-width: 144px;
+    }
+
+    .copy-btn.is-copied {
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
     .copy-feedback {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--accent);
-      min-height: 1.3em;
-      font-weight: 500;
+      min-height: 24px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-med) var(--ease-out);
+    }
+
+    .copy-feedback.is-shown {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Footer */
     .site-footer {
-      padding-block: 2.5rem;
+      padding-block: 40px;
       background: var(--bg);
     }
 
     .footer-inner {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 24px;
     }
 
     @media (min-width: 768px) {
@@ -1043,42 +1221,45 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem 1.5rem;
+      gap: 8px 28px;
       font-size: 0.9rem;
     }
 
     .footer-links a {
       display: inline-flex;
       align-items: center;
-      min-width: 40px;
       min-height: 40px;
       color: var(--text-muted);
-      border-bottom: 1px solid transparent;
-      transition: color 0.14s var(--ease-mech), border-color 0.14s var(--ease-mech);
+      transition: color var(--dur-fast) var(--ease-out);
     }
 
-    .footer-links a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+    @media (hover: hover) and (pointer: fine) {
+      .footer-links a:hover {
+        color: var(--accent);
+      }
     }
 
     .footer-copy {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.86rem;
+      color: var(--text-subtle);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Project Detail Modal (Desktop Spatial Frosted Glass) */
+    /* Project Details Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 150;
+      z-index: 220;
       display: grid;
       place-items: center;
-      padding: 1rem;
-      background: rgba(12, 12, 11, 0.52);
+      padding: 16px;
+      background: rgba(12, 12, 11, 0.54);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s var(--ease-mech);
+      transition: opacity var(--dur-med) var(--ease-out);
     }
 
     .modal-backdrop.is-open {
@@ -1086,23 +1267,16 @@
       pointer-events: auto;
     }
 
-    @media (min-width: 1025px) and (pointer: fine) {
-      .modal-panel {
-        background: var(--surface);
-        box-shadow: var(--shadow-spatial);
-      }
-    }
-
     .modal-panel {
-      width: min(680px, 100%);
-      max-height: min(88dvh, 760px);
+      width: min(640px, 100%);
+      max-height: min(88dvh, 720px);
       overflow-y: auto;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3.5vw, 2.25rem);
-      transform: translateY(18px) scale(0.975);
-      transition: transform 0.36s var(--ease-spring);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 40px);
+      transform: translateY(16px) scale(0.985);
+      transition: transform var(--dur-slow) var(--ease-out);
     }
 
     .modal-backdrop.is-open .modal-panel {
@@ -1113,67 +1287,85 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.35rem;
-      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
     }
 
     .modal-title {
-      margin: 0.3rem 0 0;
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 0;
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .modal-sub {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-en);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     .modal-body p {
-      margin: 0 0 1.25rem;
+      margin: 0 0 24px;
       font-size: 0.98rem;
       line-height: 1.85;
       color: var(--text-muted);
     }
 
-    .modal-list {
-      margin: 0 0 1.5rem;
+    .modal-features {
+      margin: 0 0 32px;
       padding: 0;
       list-style: none;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
     }
 
-    .modal-list li {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
+    .modal-features li {
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.85rem;
-      align-items: flex-start;
+      grid-template-columns: 16px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--line);
       font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--text);
     }
 
-    .modal-list__idx {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--accent);
-      font-weight: 600;
+    .modal-tick {
+      width: 12px;
+      height: 1.5px;
+      background: var(--accent);
+      align-self: center;
     }
 
     .modal-foot {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
+      align-items: center;
+      gap: 16px 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
     }
 
-    .modal-foot .btn {
-      flex: 1 1 160px;
-    }
-
-    /* Scroll Reveal Animations (transform + opacity only) */
+    /* Reveal Animation (subtle, fast, transform + opacity only) */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
+      transform: translateY(16px);
+      transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
     }
 
     .reveal.is-visible {
@@ -1181,92 +1373,15 @@
       transform: translateY(0);
     }
 
-
-    /* Bilingual FA/EN Toggle & Direction-Aware Polish */
-    .lang-btn {
-      width: auto;
-      min-width: 44px;
-      height: 44px;
-      padding-inline: 0.7rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    html[dir="ltr"] .scroll-progress__bar {
-      transform-origin: left center;
-    }
-
-    html[dir="rtl"] .scroll-progress__bar {
-      transform-origin: right center;
-    }
-
-    html[lang="en"] h1,
-    html[lang="en"] h2,
-    html[lang="en"] h3 {
-      letter-spacing: -0.02em;
-    }
-
-    html[dir="rtl"] .email-card__address {
-      text-align: right;
-    }
-
-    html[dir="ltr"] .email-card__address {
-      text-align: left;
-    }
-
-    .hero-eyebrow__bdi {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    .modal-title-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .modal-title-sub {
-      font-family: var(--font-mono);
-      font-size: 0.62em;
-      font-weight: 500;
-      color: var(--text-muted);
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    .copy-feedback {
-      min-height: 1.15em;
-      margin-top: 0.35rem;
-    }
-
-    .footer-copy {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
       .reveal {
         opacity: 1;
         transform: none;
         transition: none;
       }
-      .btn, .bento-card, .principle-card, .modal-panel, .modal-backdrop, .mobile-drawer, .brand__logo, .icon-btn, .site-header {
-        transition: none !important;
-        transform: none !important;
-      }
-      .bento-card:hover,
-      .principle-card:hover {
-        will-change: auto;
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
   </style>
@@ -1274,7 +1389,6 @@
 <body>
   <a href="#main" class="skip-link" data-i18n="skipLink">پرش به محتوای اصلی</a>
 
-  <!-- Top Scroll Progress Bar -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
@@ -1282,322 +1396,332 @@
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
-      <a href="#top" class="brand" id="brandLink" aria-label="جدیدی استودیو — صفحه اصلی">
-        <img src="./logo.png" alt="لوگوی جدیدی استودیو" class="brand__logo" width="34" height="34" decoding="async">
+      <a href="#top" class="brand" id="brandLink" aria-label="جدیدی استودیو، صفحه اصلی">
+        <span class="brand__logo-wrap">
+          <img src="./logo.png" alt="لوگوی جدیدی استودیو" class="brand__logo" width="32" height="32" decoding="async">
+        </span>
         <span class="brand__text">
-          <span class="brand__fa" data-i18n="brandName">جدیدی استودیو</span>
-          <span class="brand__en">JADIDI STUDIO</span>
+          <span class="brand__name" data-i18n="brandName">جدیدی استودیو</span>
+          <span class="brand__sub">Jadidi Studio</span>
         </span>
       </a>
 
       <nav class="nav-desktop" id="navDesktop" aria-label="منوی اصلی">
-        <a href="#projects" class="nav-link"><span class="nav-link__idx">02</span> <span data-i18n="navProjects">پروژه‌ها</span></a>
-        <a href="#about" class="nav-link"><span class="nav-link__idx">03</span> <span data-i18n="navAbout">درباره استودیو</span></a>
-        <a href="#contact" class="nav-link"><span class="nav-link__idx">04</span> <span data-i18n="navContact">ارتباط</span></a>
+        <a href="#projects" class="nav-link" data-i18n="navProjects">پروژه‌ها</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">درباره استودیو</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">ارتباط</a>
       </nav>
 
       <div class="header-actions">
         <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="تغییر زبان به انگلیسی" title="Switch language">EN</button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
-          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
-          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
           </svg>
         </button>
-
         <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
-            <path d="M3 7h18M3 12h18M3 17h18"/>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="wrap">
       <ul class="mobile-drawer__list">
-        <li><a href="#top" class="mobile-drawer__link"><span data-i18n="mobHome">خانه</span><span class="mono" style="color: var(--accent);">01</span></a></li>
-        <li><a href="#projects" class="mobile-drawer__link"><span data-i18n="navProjects">پروژه‌ها</span><span class="mono" style="color: var(--accent);">02</span></a></li>
-        <li><a href="#about" class="mobile-drawer__link"><span data-i18n="mobAboutContact">درباره استودیو و ارتباط</span><span class="mono" style="color: var(--accent);">03</span></a></li>
+        <li><a href="#top" class="mobile-drawer__link" data-i18n="mobHome">خانه</a></li>
+        <li><a href="#projects" class="mobile-drawer__link" data-i18n="navProjects">پروژه‌ها</a></li>
+        <li><a href="#about" class="mobile-drawer__link" data-i18n="mobAboutContact">درباره استودیو و ارتباط</a></li>
       </ul>
     </div>
   </div>
 
   <main id="main">
-    <!-- 01 — Hero -->
+    <!-- Hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
-        <div class="hero-content reveal is-visible">
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow__dot" aria-hidden="true"></span>
-            <bdi dir="ltr" class="hero-eyebrow__bdi"><span class="mono">01</span><span>—</span><span class="latin">JADIDI STUDIO</span></bdi>
-          </div>
-
+        <div class="hero-content">
+          <p class="hero-kicker" data-i18n="heroKicker">کارگاه مستقل طراحی و مهندسی وب</p>
           <h1 class="hero-title" id="hero-title" data-i18n="heroTitle">جدیدی استودیو</h1>
           <p class="hero-subtitle" data-i18n="heroSubtitle">ساخت ابزارها و نمایشگاه‌های تعاملی، مستقیم در مرورگر.</p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn--primary">
+            <a href="#projects" class="btn-primary">
               <span data-i18n="ctaProjects">مشاهده پروژه‌ها</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 5v14M5 12l7 7 7-7"/>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6"/>
               </svg>
             </a>
-            <a href="#contact" class="btn btn--ghost" data-i18n="ctaContact">در ارتباط بمانیم</a>
+            <a href="#contact" class="btn-link" data-i18n="ctaContact">در ارتباط بمانیم</a>
           </div>
         </div>
 
-        <!-- Lightweight 3D Geometric Stage (Three.js + crisp SVG fallback) -->
-        <div class="hero-stage reveal is-visible" id="heroStage" aria-hidden="true">
-          <span class="hero-stage__cross"></span>
-          <span class="hero-stage__coord"><bdi dir="ltr">OBJ / 01</bdi></span>
-          <canvas class="hero-stage__canvas" id="heroCanvas"></canvas>
-
-          <!-- Clean Architectural SVG Fallback (shown if WebGL unavailable) -->
-          <svg class="hero-stage__fallback" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="130" cy="130" r="96" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-            <ellipse cx="130" cy="130" rx="108" ry="42" transform="rotate(-24 130 130)" stroke="var(--accent)" stroke-width="1.5"/>
-            <polygon points="130,44 202,94 182,182 78,182 58,94" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.85"/>
-            <polygon points="130,44 182,182 58,94 202,94 78,182" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.28"/>
-            <circle cx="130" cy="130" r="10" fill="var(--accent)"/>
-          </svg>
-
-          <span class="hero-stage__label"><bdi dir="ltr">INTERACTIVE WEB EXHIBITS</bdi></span>
+        <!-- Interactive Hairline Isometric Figure (zero external dependencies) -->
+        <div class="hero-figure" aria-label="نمای ایزومتریک کارگاه دیجیتال جدیدی استودیو">
+          <div class="iso-stage" id="isoStage">
+            <canvas class="iso-canvas" id="isoCanvas" role="img" aria-label="ساختار سه‌لایه ایزومتریک کارگاه جدیدی استودیو شامل استودیو، اطلس علم و OpenKit"></canvas>
+          </div>
+          <div class="iso-legend" role="tablist" aria-label="لایه‌های کارگاه">
+            <button type="button" class="iso-layer-btn is-active" data-layer="studio" role="tab" aria-selected="true" data-i18n="layerStudio">کارگاه</button>
+            <button type="button" class="iso-layer-btn" data-layer="atlas" role="tab" aria-selected="false" data-i18n="layerAtlas">اطلس علم</button>
+            <button type="button" class="iso-layer-btn" data-layer="openkit" role="tab" aria-selected="false"><bdi dir="ltr">OpenKit</bdi></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 — Selected Projects Bento -->
+    <!-- Selected Projects -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="section-meta"><span class="section-num">02</span> — <span data-i18n="sec2Meta">پروژه‌های منتخب</span></div>
+            <p class="section-kicker" data-i18n="sec2Kicker">پروژه‌های منتخب</p>
             <h2 class="section-title" id="projects-title" data-i18n="sec2Title">ویترین کارها</h2>
           </div>
           <p class="section-note" data-i18n="sec2Note">دو پروژه زنده که بدون نیاز به نصب یا ثبت‌نام، مستقیم در مرورگر اجرا می‌شوند.</p>
         </div>
 
-        <div class="bento-grid">
-          <!-- Project 1: Science Atlas -->
-          <article class="bento-card bento-span-6 reveal">
-            <div class="bento-card__top">
-              <span class="bento-card__index"><bdi dir="ltr">PRJ — 01</bdi></span>
-              <span class="bento-card__status" data-i18n="statusLive">فعال روی وب</span>
-            </div>
-
+        <div class="projects-grid">
+          <!-- Science Atlas -->
+          <article class="project-item reveal">
             <div class="project-visual" aria-hidden="true">
-              <svg viewBox="0 0 640 280" direction="ltr" style="direction:ltr;unicode-bidi:isolate;" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
-                  <line x1="80" y1="0" x2="80" y2="280"/>
-                  <line x1="160" y1="0" x2="160" y2="280"/>
-                  <line x1="240" y1="0" x2="240" y2="280"/>
-                  <line x1="320" y1="0" x2="320" y2="280"/>
-                  <line x1="400" y1="0" x2="400" y2="280"/>
-                  <line x1="480" y1="0" x2="480" y2="280"/>
-                  <line x1="560" y1="0" x2="560" y2="280"/>
-                  <line x1="0" y1="70" x2="640" y2="70"/>
-                  <line x1="0" y1="140" x2="640" y2="140"/>
-                  <line x1="0" y1="210" x2="640" y2="210"/>
+              <svg viewBox="0 0 640 360" direction="ltr" style="direction:ltr;unicode-bidi:isolate;" xmlns="http://www.w3.org/2000/svg">
+                <!-- Subtle Periodic Matrix Silhouette (Left side) -->
+                <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1" fill="none">
+                  <rect x="48" y="88" width="24" height="24" rx="2"/>
+                  <rect x="208" y="88" width="24" height="24" rx="2"/>
+                  <rect x="48" y="120" width="24" height="24" rx="2"/>
+                  <rect x="80" y="120" width="24" height="24" rx="2"/>
+                  <rect x="144" y="120" width="24" height="24" rx="2"/>
+                  <rect x="176" y="120" width="24" height="24" rx="2"/>
+                  <rect x="208" y="120" width="24" height="24" rx="2"/>
+                  <rect x="48" y="152" width="24" height="24" rx="2"/>
+                  <rect x="80" y="152" width="24" height="24" rx="2"/>
+                  <rect x="112" y="152" width="24" height="24" rx="2"/>
+                  <rect x="144" y="152" width="24" height="24" rx="2"/>
+                  <rect x="176" y="152" width="24" height="24" rx="2"/>
+                  <rect x="208" y="152" width="24" height="24" rx="2"/>
+                  <rect x="48" y="184" width="24" height="24" rx="2"/>
+                  <rect x="80" y="184" width="24" height="24" rx="2"/>
+                  <rect x="112" y="184" width="24" height="24" rx="2"/>
+                  <rect x="144" y="184" width="24" height="24" rx="2"/>
+                  <rect x="176" y="184" width="24" height="24" rx="2"/>
+                  <rect x="208" y="184" width="24" height="24" rx="2"/>
                 </g>
-                <!-- Abstract Periodic Grid + Atomic Orbital -->
-                <circle cx="320" cy="140" r="88" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
-                <ellipse cx="320" cy="140" rx="132" ry="44" transform="rotate(-18 320 140)" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
-                <ellipse cx="320" cy="140" rx="132" ry="44" transform="rotate(24 320 140)" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1"/>
-                <circle cx="320" cy="140" r="14" fill="var(--accent)"/>
-                <circle cx="195" cy="112" r="5" fill="currentColor"/>
-                <circle cx="430" cy="176" r="5" fill="currentColor"/>
-                <text x="24" y="34" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">118 ELEMENTS</text>
-                <text x="24" y="256" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">0 — 6000 K</text>
-                <text x="616" y="256" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">24 ORGANS</text>
+                <!-- Highlighted Periodic Element -->
+                <rect class="sa-active-cell" x="144" y="152" width="24" height="24" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.35" opacity="0.88"/>
+                <circle cx="156" cy="164" r="2.2" fill="var(--accent)"/>
+
+                <!-- Atomic Orbitals (Right side) -->
+                <circle cx="416" cy="140" r="84" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5"/>
+                <g class="sa-orbit-a">
+                  <ellipse cx="416" cy="140" rx="124" ry="40" transform="rotate(-22 416 140)" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+                  <circle class="sa-electron-a" cx="312" cy="182" r="4.5" fill="var(--accent)"/>
+                </g>
+                <g class="sa-orbit-b">
+                  <ellipse cx="416" cy="140" rx="124" ry="40" transform="rotate(26 416 140)" fill="none" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.1"/>
+                  <circle class="sa-electron-b" cx="516" cy="189" r="3.5" fill="var(--accent-cool)"/>
+                </g>
+                <circle cx="416" cy="140" r="10" fill="var(--accent)"/>
+                <circle cx="416" cy="140" r="20" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+
+                <!-- Connecting Hairline Guide -->
+                <line x1="232" y1="164" x2="292" y2="140" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 4"/>
+
+                <!-- Subtle Thermal Wave (Cool Blue to Warm Red) -->
+                <line x1="48" y1="286" x2="592" y2="286" stroke="currentColor" stroke-opacity="0.1" stroke-width="1"/>
+                <path class="sa-wave-cool" d="M 48 294 C 120 264, 180 314, 260 286 C 340 258, 410 306, 490 278 C 535 264, 565 282, 592 286" fill="none" stroke="var(--accent-cool)" stroke-width="1.25" stroke-opacity="0.65"/>
+                <path class="sa-wave-warm" d="M 48 286 C 120 312, 190 256, 270 284 C 350 312, 420 258, 500 288 C 542 302, 568 282, 592 276" fill="none" stroke="var(--accent)" stroke-width="1.35" stroke-opacity="0.82"/>
               </svg>
             </div>
 
-            <div class="bento-card__title-row">
-              <h3 class="bento-card__title" data-i18n="saTitle">اطلس علم</h3>
-              <bdi dir="ltr" class="bento-card__en">Science Atlas</bdi>
+            <div class="project-meta">
+              <span class="project-category" data-i18n="catScience">نمایشگاه علمی تعاملی</span>
+              <span class="project-status" data-i18n="statusLive">فعال روی وب</span>
             </div>
 
-            <p class="bento-card__desc" data-i18n="saDesc">
-              نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="latin">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.
+            <div class="project-title-row">
+              <h3 class="project-title" data-i18n="saTitle">اطلس علم</h3>
+              <bdi dir="ltr" class="project-en-sub">Science Atlas</bdi>
+            </div>
+
+            <p class="project-desc" data-i18n="saDesc">
+              نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="bidi-ltr">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.
             </p>
 
-            <div class="tag-row" aria-label="برچسب‌های پروژه">
+            <div class="project-tags">
               <span class="tag" data-i18n="tagInteractive">تعاملی</span>
               <span class="tag" data-i18n="tagScience">علمی</span>
               <span class="tag" data-i18n="tagWeb">تحت وب</span>
             </div>
 
-            <div class="bento-card__actions">
-              <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+            <div class="project-actions">
+              <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
                 <span data-i18n="btnOpenSite">باز کردن سایت</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17L17 7M7 7h10v10"/>
                 </svg>
               </a>
-              <button type="button" class="btn btn--ghost btn--sm" data-open-modal="science-atlas">
-                <span data-i18n="btnDetails">مشاهده جزئیات</span>
-              </button>
+              <button type="button" class="btn-link" data-open-modal="science-atlas" data-i18n="btnDetails">مشاهده جزئیات</button>
             </div>
           </article>
 
-          <!-- Project 2: OpenKit -->
-          <article class="bento-card bento-span-6 reveal">
-            <div class="bento-card__top">
-              <span class="bento-card__index"><bdi dir="ltr">PRJ — 02</bdi></span>
-              <span class="bento-card__status" data-i18n="statusLive">فعال روی وب</span>
-            </div>
-
+          <!-- OpenKit -->
+          <article class="project-item reveal">
             <div class="project-visual" aria-hidden="true">
-              <svg viewBox="0 0 640 280" direction="ltr" style="direction:ltr;unicode-bidi:isolate;" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="currentColor" stroke-opacity="0.09" stroke-width="1">
-                  <line x1="80" y1="0" x2="80" y2="280"/>
-                  <line x1="160" y1="0" x2="160" y2="280"/>
-                  <line x1="240" y1="0" x2="240" y2="280"/>
-                  <line x1="320" y1="0" x2="320" y2="280"/>
-                  <line x1="400" y1="0" x2="400" y2="280"/>
-                  <line x1="480" y1="0" x2="480" y2="280"/>
-                  <line x1="560" y1="0" x2="560" y2="280"/>
-                  <line x1="0" y1="70" x2="640" y2="70"/>
-                  <line x1="0" y1="140" x2="640" y2="140"/>
-                  <line x1="0" y1="210" x2="640" y2="210"/>
+              <svg viewBox="0 0 640 360" direction="ltr" style="direction:ltr;unicode-bidi:isolate;" xmlns="http://www.w3.org/2000/svg">
+                <!-- Faint Blueprint Registration Grid -->
+                <g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">
+                  <line x1="160" y1="36" x2="160" y2="324"/>
+                  <line x1="320" y1="36" x2="320" y2="324"/>
+                  <line x1="480" y1="36" x2="480" y2="324"/>
+                  <line x1="48" y1="180" x2="592" y2="180"/>
                 </g>
-                <!-- Modular Bento Blocks representing Developer Suite -->
-                <rect x="190" y="64" width="110" height="72" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3"/>
-                <rect x="314" y="64" width="136" height="72" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-                <rect x="190" y="150" width="160" height="66" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"/>
-                <rect x="364" y="150" width="86" height="66" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.3"/>
-                <circle cx="382" cy="100" r="8" fill="var(--accent)"/>
-                <line x1="212" y1="92" x2="274" y2="92" stroke="currentColor" stroke-opacity="0.5" stroke-width="2"/>
-                <line x1="212" y1="108" x2="254" y2="108" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>
-                <text x="24" y="34" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">100% CLIENT-SIDE</text>
-                <text x="24" y="256" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">DEV &amp; AI SUITE</text>
-                <text x="616" y="256" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">EN / FA / ES / TR</text>
+
+                <!-- Precision Modular Blocks (separate cleanly on hover) -->
+                <g class="ok-block ok-block-1">
+                  <rect x="136" y="76" width="168" height="92" rx="6" fill="var(--surface)" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.25"/>
+                  <line x1="158" y1="106" x2="246" y2="106" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.5"/>
+                  <line x1="158" y1="124" x2="218" y2="124" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                  <line x1="158" y1="142" x2="264" y2="142" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5"/>
+                </g>
+
+                <g class="ok-block ok-block-2">
+                  <rect x="328" y="76" width="176" height="92" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+                  <circle cx="364" cy="122" r="14" fill="none" stroke="var(--accent)" stroke-width="1.35"/>
+                  <circle cx="364" cy="122" r="4" fill="var(--accent)"/>
+                  <line x1="398" y1="112" x2="474" y2="112" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1.5"/>
+                  <line x1="398" y1="132" x2="452" y2="132" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1.5"/>
+                </g>
+
+                <g class="ok-block ok-block-3">
+                  <rect x="136" y="192" width="216" height="92" rx="6" fill="var(--surface)" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                  <rect x="158" y="216" width="48" height="44" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                  <line x1="224" y1="224" x2="322" y2="224" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.5"/>
+                  <line x1="224" y1="242" x2="294" y2="242" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                </g>
+
+                <g class="ok-block ok-block-4">
+                  <rect x="376" y="192" width="128" height="92" rx="6" fill="var(--surface)" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.25"/>
+                  <path d="M408 242 L428 222 L448 242 L468 222" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="408" y1="260" x2="468" y2="260" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
+                </g>
+
+                <!-- Central Alignment Node -->
+                <g class="ok-block ok-block-core">
+                  <rect x="308" y="168" width="24" height="24" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.3"/>
+                  <circle cx="320" cy="180" r="3" fill="var(--accent)"/>
+                </g>
               </svg>
             </div>
 
-            <div class="bento-card__title-row">
-              <h3 class="bento-card__title"><bdi dir="ltr">OpenKit</bdi></h3>
-              <bdi dir="ltr" class="bento-card__en">OpenKit Suite</bdi>
+            <div class="project-meta">
+              <span class="project-category" data-i18n="catTools">جعبه ابزار توسعه‌دهندگان</span>
+              <span class="project-status" data-i18n="statusLive">فعال روی وب</span>
             </div>
 
-            <p class="bento-card__desc" data-i18n="okDesc">
+            <div class="project-title-row">
+              <h3 class="project-title"><bdi dir="ltr">OpenKit</bdi></h3>
+              <bdi dir="ltr" class="project-en-sub">OpenKit Suite</bdi>
+            </div>
+
+            <p class="project-desc" data-i18n="okDesc">
               مجموعه ابزارهای توسعه‌دهندگان و هوش مصنوعی درون‌دستگاهی با اجرای ۱۰۰٪ سمت کاربر (بدون آپلود داده به سرور)، در ۵ دسته‌بندی شامل هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه و محاسبه‌گرها، با پشتیبانی از ۴ زبان از جمله فارسی.
             </p>
 
-            <div class="tag-row" aria-label="برچسب‌های پروژه">
+            <div class="project-tags">
               <span class="tag" data-i18n="tagWeb">تحت وب</span>
-              <span class="tag"><bdi dir="ltr" class="latin">OpenKit</bdi></span>
+              <span class="tag"><bdi dir="ltr">OpenKit</bdi></span>
               <span class="tag" data-i18n="tagPrivacy">حریم خصوصی</span>
             </div>
 
-            <div class="bento-card__actions">
-              <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+            <div class="project-actions">
+              <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
                 <span data-i18n="btnOpenSite">باز کردن سایت</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17L17 7M7 7h10v10"/>
                 </svg>
               </a>
-              <button type="button" class="btn btn--ghost btn--sm" data-open-modal="openkit">
-                <span data-i18n="btnDetails">مشاهده جزئیات</span>
-              </button>
+              <button type="button" class="btn-link" data-open-modal="openkit" data-i18n="btnDetails">مشاهده جزئیات</button>
             </div>
           </article>
+        </div>
 
-          <!-- Balanced Row 2: Studio Principles (3 × 4 cols = 12 cols, zero orphans) -->
-          <article class="bento-card principle-card bento-span-4 reveal">
-            <div class="principle-card__head">
-              <span class="principle-card__num"><bdi dir="ltr">01</bdi> / <span data-i18n="p1Label">اصل طراحی</span></span>
-              <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18"/>
-                <line x1="3" y1="9" x2="21" y2="9"/>
-                <line x1="9" y1="9" x2="9" y2="21"/>
-              </svg>
-            </div>
-            <h3 class="principle-card__title" data-i18n="p1Title">طراحی تمیز</h3>
-            <p class="principle-card__desc" data-i18n="p1Desc">ساختار واضح، کنتراست بالا و دوری از شلوغی اضافی تا تمرکز اصلی روی محتوا و ابزار باقی بماند.</p>
-          </article>
-
-          <article class="bento-card principle-card bento-span-4 reveal">
-            <div class="principle-card__head">
-              <span class="principle-card__num"><bdi dir="ltr">02</bdi> / <span data-i18n="p2Label">عملکرد</span></span>
-              <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-              </svg>
-            </div>
-            <h3 class="principle-card__title" data-i18n="p2Title">سرعت بالا در موبایل</h3>
-            <p class="principle-card__desc" data-i18n="p2Desc">بارگذاری سبک، انیمیشن‌های بهینه روی کارت گرافیک و تجربه لمسی روان روی نمایشگرهای کوچک.</p>
-          </article>
-
-          <article class="bento-card principle-card bento-span-4 reveal">
-            <div class="principle-card__head">
-              <span class="principle-card__num"><bdi dir="ltr">03</bdi> / <span data-i18n="p3Label">دسترسی‌پذیری</span></span>
-              <svg class="principle-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"/>
-                <line x1="3" y1="12" x2="21" y2="12"/>
-                <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
-              </svg>
-            </div>
-            <h3 class="principle-card__title" data-i18n="p3Title">اجرای مستقیم بدون نصب</h3>
-            <p class="principle-card__desc" data-i18n="p3Desc">همه پروژه‌ها مستقیم درون مرورگر اجرا می‌شوند؛ بدون نیاز به نصب نرم‌افزار یا ساخت حساب کاربری.</p>
-          </article>
+        <!-- Asymmetric Principles Typographic Row (no card boxes, thin vertical dividers) -->
+        <div class="principles-row reveal" aria-label="اصول طراحی جدیدی استودیو">
+          <div class="principle-col">
+            <p class="principle-label" data-i18n="p1Label">اصل طراحی</p>
+            <h3 class="principle-title" data-i18n="p1Title">طراحی تمیز</h3>
+            <p class="principle-desc" data-i18n="p1Desc">ساختار واضح، کنتراست بالا و دوری از شلوغی اضافی تا تمرکز اصلی روی محتوا و ابزار باقی بماند.</p>
+          </div>
+          <div class="principle-col">
+            <p class="principle-label" data-i18n="p2Label">عملکرد</p>
+            <h3 class="principle-title" data-i18n="p2Title">سرعت بالا در موبایل</h3>
+            <p class="principle-desc" data-i18n="p2Desc">بارگذاری سبک، انیمیشن‌های بهینه روی کارت گرافیک و تجربه لمسی روان روی نمایشگرهای کوچک.</p>
+          </div>
+          <div class="principle-col">
+            <p class="principle-label" data-i18n="p3Label">دسترسی‌پذیری</p>
+            <h3 class="principle-title" data-i18n="p3Title">اجرای مستقیم بدون نصب</h3>
+            <p class="principle-desc" data-i18n="p3Desc">همه پروژه‌ها مستقیم درون مرورگر اجرا می‌شوند؛ بدون نیاز به نصب نرم‌افزار یا ساخت حساب کاربری.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 — About & Contact -->
+    <!-- About & Contact -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="section-meta"><span class="section-num">03</span> — <span data-i18n="sec3Meta">در ارتباط بمانیم</span></div>
+            <p class="section-kicker" data-i18n="sec3Kicker">در ارتباط بمانیم</p>
             <h2 class="section-title" id="about-title" data-i18n="sec3Title">درباره استودیو و تماس</h2>
           </div>
         </div>
 
         <div class="contact-grid">
-          <div class="about-card reveal">
-            <div>
-              <h3 class="about-card__title" data-i18n="aboutHeading">جدیدی استودیو چیست؟</h3>
-              <p class="about-card__text" data-i18n="aboutText">
-                جدیدی استودیو فضای مستقل برای ساخت و انتشار تجربه‌ها و ابزارهای تعاملی تحت وب است. هدف ساده است: تبدیل ایده‌های علمی و ابزارهای کاربردی روزمره به رابط‌هایی سریع، خوانا و در دسترس برای همه در مرورگر.
-              </p>
-            </div>
-            <div class="about-card__meta">
-              <span><bdi dir="ltr" class="latin">Web-First</bdi></span>
-              <span><bdi dir="ltr" class="latin">Zero Install</bdi></span>
-              <span><bdi dir="ltr" class="latin">RTL / LTR</bdi></span>
+          <div class="reveal">
+            <h3 class="about-heading" data-i18n="aboutHeading">جدیدی استودیو چیست؟</h3>
+            <p class="about-text" data-i18n="aboutText">
+              جدیدی استودیو فضای مستقل برای ساخت و انتشار تجربه‌ها و ابزارهای تعاملی تحت وب است. هدف ساده است: تبدیل ایده‌های علمی و ابزارهای کاربردی روزمره به رابط‌هایی سریع، خوانا و در دسترس برای همه در مرورگر.
+            </p>
+            <div class="about-pillars">
+              <span data-i18n="pillar1">مبتنی بر مرورگر</span>
+              <span data-i18n="pillar2">بدون نیاز به نصب</span>
+              <span data-i18n="pillar3">دوزبانه فارسی و انگلیسی</span>
             </div>
           </div>
 
-          <div class="email-card reveal" id="contact">
+          <div class="invite-card reveal" id="contact">
             <div>
-              <span class="email-card__label" data-i18n="emailLabel">ایمیل مستقیم</span>
-              <bdi dir="ltr" class="email-card__address" id="emailAddress">jadidiaraz04@gmail.com</bdi>
-              <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+              <span class="invite-label" data-i18n="emailLabel">ایمیل مستقیم</span>
+              <bdi dir="ltr" class="invite-email" id="emailAddress">jadidiaraz04@gmail.com</bdi>
             </div>
 
-            <div class="email-card__actions">
-              <button type="button" class="btn btn--primary" id="copyEmailBtn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13"/>
-                  <path d="M5 15H4V4h11v1"/>
+            <p class="invite-note" data-i18n="inviteNote">برای پیشنهاد همکاری، گزارش خطا یا ایده برای پروژه بعدی می‌توانید مستقیم پیام بفرستید.</p>
+
+            <div class="invite-actions">
+              <button type="button" class="btn-primary btn-sm copy-btn" id="copyEmailBtn">
+                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
-                <span data-i18n="btnCopyEmail">کپی ایمیل</span>
+                <span data-i18n="btnCopyEmail" id="copyBtnLabel">کپی ایمیل</span>
               </button>
-              <a href="mailto:jadidiaraz04@gmail.com" class="btn btn--ghost">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16"/>
-                  <path d="m22 7-10 6L2 7"/>
-                </svg>
+              <a href="mailto:jadidiaraz04@gmail.com" class="btn-link">
                 <span data-i18n="btnSendEmail">ارسال ایمیل</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
               </a>
             </div>
+            <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -1608,11 +1732,14 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-links">
-        <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer" data-i18n="footerSa">اطلس علم (<bdi dir="ltr" class="latin">Science Atlas</bdi>)</a>
-        <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr" class="latin">OpenKit</bdi></a>
-        <a href="mailto:jadidiaraz04@gmail.com"><bdi dir="ltr" class="latin">jadidiaraz04@gmail.com</bdi></a>
+        <a href="https://arazj83.github.io/science_atlas/" target="_blank" rel="noopener noreferrer" data-i18n="footerSa">اطلس علم</a>
+        <a href="https://arazj91.github.io/Openkit/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">OpenKit</bdi></a>
+        <a href="mailto:jadidiaraz04@gmail.com"><bdi dir="ltr">jadidiaraz04@gmail.com</bdi></a>
       </div>
-      <div class="footer-copy"><span dir="ltr" class="mono">© <span id="footerYear">2026</span></span> <span data-i18n="footerBrand">جدیدی استودیو</span> <span aria-hidden="true">|</span> <bdi dir="ltr" class="latin">Jadidi Studio</bdi></div>
+      <div class="footer-copy">
+        <span dir="ltr" class="tabular">© <span id="footerYear">2026</span></span>
+        <span data-i18n="footerBrand">جدیدی استودیو</span>
+      </div>
     </div>
   </footer>
 
@@ -1621,11 +1748,12 @@
     <div class="modal-panel" role="document">
       <div class="modal-head">
         <div>
-          <bdi dir="ltr" class="mono" id="modalIndex" style="font-size: 0.78rem; color: var(--accent); font-weight: 600; display: inline-block;"></bdi>
+          <p class="modal-kicker" id="modalKicker"></p>
           <h3 class="modal-title" id="modalTitle"></h3>
+          <span class="modal-sub" id="modalSub" dir="ltr"></span>
         </div>
         <button type="button" class="icon-btn" id="closeModalBtn" aria-label="بستن جزئیات">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </button>
@@ -1633,36 +1761,36 @@
 
       <div class="modal-body">
         <p id="modalDesc"></p>
-        <ul class="modal-list" id="modalFeatures"></ul>
+        <ul class="modal-features" id="modalFeatures"></ul>
       </div>
 
       <div class="modal-foot">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="modalVisitLink">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm" id="modalVisitLink">
           <span data-i18n="btnOpenSite">باز کردن سایت</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17L17 7M7 7h10v10"/>
           </svg>
         </a>
-        <button type="button" class="btn btn--ghost" id="modalDismissBtn" data-i18n="btnClose">بستن</button>
+        <button type="button" class="btn-link" id="modalDismissBtn" data-i18n="btnClose">بستن</button>
       </div>
     </div>
   </div>
 
-  <!-- Lightweight Three.js (graceful SVG fallback if offline/blocked; native scroll with zero Lenis) -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
   <script>
     (function () {
       'use strict';
 
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var isDesktopPointer = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 1025px)').matches;
+      var yearEl = document.getElementById('footerYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      /* Footer Year */
-      /* Bilingual I18N Engine (Default: FA / RTL, Instant Switch: EN / LTR) */
+      /* =====================================================================
+         Bilingual Content Dictionary (Zero em-dashes, zero middle dots, zero 01/02/03)
+         ===================================================================== */
       var I18N = {
         fa: {
-          pageTitle: 'جدیدی استودیو | Jadidi Studio — ابزارها و نمایشگاه‌های تعاملی تحت وب',
-          brandAria: 'جدیدی استودیو — صفحه اصلی',
+          pageTitle: 'جدیدی استودیو | Jadidi Studio',
+          brandAria: 'جدیدی استودیو، صفحه اصلی',
           brandName: 'جدیدی استودیو',
           navAria: 'منوی اصلی',
           themeAria: 'تغییر تم روشن و تاریک',
@@ -1676,16 +1804,21 @@
           navAbout: 'درباره استودیو',
           navContact: 'ارتباط',
           mobAboutContact: 'درباره استودیو و ارتباط',
+          heroKicker: 'کارگاه مستقل طراحی و مهندسی وب',
           heroTitle: 'جدیدی استودیو',
           heroSubtitle: 'ساخت ابزارها و نمایشگاه‌های تعاملی، مستقیم در مرورگر.',
           ctaProjects: 'مشاهده پروژه‌ها',
           ctaContact: 'در ارتباط بمانیم',
-          sec2Meta: 'پروژه‌های منتخب',
+          layerStudio: 'کارگاه',
+          layerAtlas: 'اطلس علم',
+          sec2Kicker: 'پروژه‌های منتخب',
           sec2Title: 'ویترین کارها',
           sec2Note: 'دو پروژه زنده که بدون نیاز به نصب یا ثبت‌نام، مستقیم در مرورگر اجرا می‌شوند.',
+          catScience: 'نمایشگاه علمی تعاملی',
+          catTools: 'جعبه ابزار توسعه‌دهندگان',
           statusLive: 'فعال روی وب',
           saTitle: 'اطلس علم',
-          saDesc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="latin">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
+          saDesc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، <bdi dir="ltr" class="bidi-ltr">X-Ray</bdi> و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
           okDesc: 'مجموعه ابزارهای توسعه‌دهندگان و هوش مصنوعی درون‌دستگاهی با اجرای ۱۰۰٪ سمت کاربر (بدون آپلود داده به سرور)، در ۵ دسته‌بندی شامل هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه و محاسبه‌گرها، با پشتیبانی از ۴ زبان از جمله فارسی.',
           tagInteractive: 'تعاملی',
           tagScience: 'علمی',
@@ -1703,20 +1836,25 @@
           p3Label: 'دسترسی‌پذیری',
           p3Title: 'اجرای مستقیم بدون نصب',
           p3Desc: 'همه پروژه‌ها مستقیم درون مرورگر اجرا می‌شوند؛ بدون نیاز به نصب نرم‌افزار یا ساخت حساب کاربری.',
-          sec3Meta: 'در ارتباط بمانیم',
+          sec3Kicker: 'در ارتباط بمانیم',
           sec3Title: 'درباره استودیو و تماس',
           aboutHeading: 'جدیدی استودیو چیست؟',
           aboutText: 'جدیدی استودیو فضای مستقل برای ساخت و انتشار تجربه‌ها و ابزارهای تعاملی تحت وب است. هدف ساده است: تبدیل ایده‌های علمی و ابزارهای کاربردی روزمره به رابط‌هایی سریع، خوانا و در دسترس برای همه در مرورگر.',
+          pillar1: 'مبتنی بر مرورگر',
+          pillar2: 'بدون نیاز به نصب',
+          pillar3: 'دوزبانه فارسی و انگلیسی',
           emailLabel: 'ایمیل مستقیم',
+          inviteNote: 'برای پیشنهاد همکاری، گزارش خطا یا ایده برای پروژه بعدی می‌توانید مستقیم پیام بفرستید.',
           btnCopyEmail: 'کپی ایمیل',
+          btnCopied: 'کپی شد',
           btnSendEmail: 'ارسال ایمیل',
-          copiedMsg: 'ایمیل کپی شد.',
-          footerSa: 'اطلس علم (<bdi dir="ltr" class="latin">Science Atlas</bdi>)',
+          copiedMsg: 'آدرس ایمیل در حافظه کپی شد.',
+          footerSa: 'اطلس علم',
           footerBrand: 'جدیدی استودیو'
         },
         en: {
-          pageTitle: 'Jadidi Studio — Interactive Web Exhibitions & Developer Tools',
-          brandAria: 'Jadidi Studio — Home',
+          pageTitle: 'Jadidi Studio | Interactive Web Exhibitions & Tools',
+          brandAria: 'Jadidi Studio, Home',
           brandName: 'Jadidi Studio',
           navAria: 'Main navigation',
           themeAria: 'Toggle light and dark theme',
@@ -1730,16 +1868,21 @@
           navAbout: 'About',
           navContact: 'Contact',
           mobAboutContact: 'About & Contact',
+          heroKicker: 'Independent Web Design & Engineering Workshop',
           heroTitle: 'Jadidi Studio',
           heroSubtitle: 'Building interactive tools and web exhibitions, directly in the browser.',
           ctaProjects: 'View Projects',
           ctaContact: 'Get in Touch',
-          sec2Meta: 'Selected Projects',
+          layerStudio: 'Studio',
+          layerAtlas: 'Science Atlas',
+          sec2Kicker: 'Selected Projects',
           sec2Title: 'Featured Work',
           sec2Note: 'Two live projects running directly in the browser with zero installation or sign-up.',
+          catScience: 'Interactive Science Exhibition',
+          catTools: 'Developer Utility Suite',
           statusLive: 'Live on Web',
           saTitle: 'Science Atlas',
-          saDesc: 'An interactive periodic table featuring 118 elements with a live 0–6000K temperature simulator, 24 interactive human anatomy organs in Normal, X-Ray, and Holo modes, an atomic body composition chart, and a 16-recipe chemical reaction forge.',
+          saDesc: 'An interactive periodic table featuring 118 elements with a live 0 to 6000K temperature simulator, 24 interactive human anatomy organs in Normal, X-Ray, and Holo modes, an atomic body composition chart, and a 16-recipe chemical reaction forge.',
           okDesc: 'A privacy-first developer and on-device AI utility suite running 100% client-side with zero server uploads across 5 categories: AI, data formatters, encoding & security, web & media, and calculators, available in 4 languages including Persian.',
           tagInteractive: 'Interactive',
           tagScience: 'Science',
@@ -1757,22 +1900,85 @@
           p3Label: 'Accessibility',
           p3Title: 'Zero Install',
           p3Desc: 'Every project runs directly inside the browser with no downloads, installs, or accounts required.',
-          sec3Meta: 'Stay in Touch',
+          sec3Kicker: 'Stay in Touch',
           sec3Title: 'About & Contact',
           aboutHeading: 'What is Jadidi Studio?',
           aboutText: 'Jadidi Studio is an independent space for creating and publishing interactive web experiences and developer tools. The goal is simple: turn scientific ideas and everyday utilities into fast, readable, browser-first interfaces.',
+          pillar1: 'Browser-first',
+          pillar2: 'Zero install',
+          pillar3: 'Bilingual FA & EN',
           emailLabel: 'Direct Email',
+          inviteNote: 'Reach out directly for collaborations, bug reports, or ideas for upcoming web projects.',
           btnCopyEmail: 'Copy Email',
+          btnCopied: 'Copied',
           btnSendEmail: 'Send Email',
-          copiedMsg: 'Email copied.',
+          copiedMsg: 'Email address copied to clipboard.',
           footerSa: 'Science Atlas',
           footerBrand: 'Jadidi Studio'
+        }
+      };
+
+      var PROJECTS = {
+        'science-atlas': {
+          url: 'https://arazj83.github.io/science_atlas/',
+          fa: {
+            kicker: 'نمایشگاه علمی تعاملی',
+            title: 'اطلس علم',
+            sub: 'Science Atlas',
+            desc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
+            features: [
+              'جدول مندلیف تعاملی شامل ۱۱۸ عنصر',
+              'شبیه‌ساز دمای زنده از ۰ تا ۶۰۰۰ کلوین',
+              'آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام',
+              'نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی'
+            ]
+          },
+          en: {
+            kicker: 'Interactive Science Exhibition',
+            title: 'Science Atlas',
+            sub: 'Interactive Periodic Table & Anatomy',
+            desc: 'An interactive web exhibition combining the 118-element periodic table with a live 0 to 6000K temperature simulator, 24 human anatomy organs across Normal, X-Ray, and Holo modes, an atomic body composition chart, and a 16-recipe chemical reaction forge.',
+            features: [
+              'Interactive periodic table with all 118 elements',
+              'Live temperature simulator from 0 to 6000K',
+              '24 interactive human anatomy organs in Normal, X-Ray, and Holo views',
+              'Atomic body composition chart and 16-recipe chemical reaction forge'
+            ]
+          }
+        },
+        'openkit': {
+          url: 'https://arazj91.github.io/Openkit/',
+          fa: {
+            kicker: 'جعبه ابزار توسعه‌دهندگان',
+            title: 'OpenKit',
+            sub: 'OpenKit Suite',
+            desc: 'جعبه ابزار سریع، متن‌باز و مبتنی بر حریم خصوصی برای توسعه‌دهندگان که کاملاً داخل مرورگر و بدون آپلود داده روی سرور اجرا می‌شود.',
+            features: [
+              'اجرای ۱۰۰٪ سمت کاربر (Client-Side) بدون آپلود به سرور',
+              'هوش مصنوعی درون‌دستگاهی: حذف پس‌زمینه تصویر، تشخیص متن هوش مصنوعی و خلاصه‌سازی',
+              '۵ دسته‌بندی: هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه، محاسبه‌گرها',
+              'پشتیبانی از ۴ زبان (انگلیسی، فارسی، اسپانیایی، ترکی)، تم روشن/تاریک، علاقه‌مندی‌ها و جستجوی سریع (Ctrl+K)'
+            ]
+          },
+          en: {
+            kicker: 'Developer Utility Suite',
+            title: 'OpenKit',
+            sub: 'Developer & AI Utility Suite',
+            desc: 'A fast, open-source, privacy-first developer toolkit running completely inside the browser with zero server uploads.',
+            features: [
+              '100% client-side execution with zero server uploads',
+              'On-device AI utilities: background remover, text detector, and summarizer',
+              '5 organized categories: AI, data formatters, encoding & security, web & media, and calculators',
+              '4 languages (English, Persian, Spanish, Turkish), light/dark themes, favorites, and Ctrl+K command palette'
+            ]
+          }
         }
       };
 
       var currentLang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'fa';
       var activeModalKey = null;
 
+      /* Language Toggle */
       function applyLanguage(lang) {
         currentLang = (lang === 'en') ? 'en' : 'fa';
         var dict = I18N[currentLang];
@@ -1800,7 +2006,7 @@
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var key = el.getAttribute('data-i18n');
           if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            if (key === 'saDesc' || key === 'footerSa') {
+            if (key === 'saDesc') {
               el.innerHTML = dict[key];
             } else {
               el.textContent = dict[key];
@@ -1811,19 +2017,17 @@
         if (activeModalKey && modal && modal.classList.contains('is-open')) {
           renderModalContent(activeModalKey);
         }
+        if (window.__drawIsoNow) window.__drawIsoNow();
       }
 
-      var yearEl = document.getElementById('footerYear');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      /* Theme Toggle with safe localStorage */
+      /* Theme Toggle */
       var themeBtn = document.getElementById('themeToggle');
       var themeMeta = document.getElementById('theme-color-meta');
       function applyTheme(next) {
         document.documentElement.setAttribute('data-theme', next);
         if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#0C0C0B' : '#F5F4F0');
         try { localStorage.setItem('jadidi-theme', next); } catch (e) {}
-        if (window.__updateHeroSceneColors) window.__updateHeroSceneColors(next);
+        if (window.__drawIsoNow) window.__drawIsoNow();
       }
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
@@ -1850,22 +2054,30 @@
         });
         window.addEventListener('resize', function () {
           if (window.innerWidth >= 768) setDrawer(false);
-        });
+        }, { passive: true });
       }
 
-      /* Copy Email (one-click with Clipboard API fallback) */
+      /* Copy Email Invitation Interaction */
       var copyBtn = document.getElementById('copyEmailBtn');
+      var copyBtnLabel = document.getElementById('copyBtnLabel');
       var feedback = document.getElementById('copyFeedback');
       var EMAIL = 'jadidiaraz04@gmail.com';
       var copyTimer = null;
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           function showCopied() {
-            if (feedback) feedback.textContent = I18N[currentLang].copiedMsg;
+            copyBtn.classList.add('is-copied');
+            if (copyBtnLabel) copyBtnLabel.textContent = I18N[currentLang].btnCopied;
+            if (feedback) {
+              feedback.textContent = I18N[currentLang].copiedMsg;
+              feedback.classList.add('is-shown');
+            }
             if (copyTimer) clearTimeout(copyTimer);
             copyTimer = setTimeout(function () {
-              if (feedback) feedback.textContent = '';
-            }, 2600);
+              copyBtn.classList.remove('is-copied');
+              if (copyBtnLabel) copyBtnLabel.textContent = I18N[currentLang].btnCopyEmail;
+              if (feedback) feedback.classList.remove('is-shown');
+            }, 2400);
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(EMAIL).then(showCopied).catch(function () {
@@ -1889,65 +2101,11 @@
         done();
       }
 
-      /* Project Details Modal (Bilingual FA / EN, BiDi-safe stacked title) */
-      var PROJECTS = {
-        'science-atlas': {
-          index: 'PRJ — 01 / SCIENCE ATLAS',
-          url: 'https://arazj83.github.io/science_atlas/',
-          fa: {
-            title: 'اطلس علم',
-            titleSub: 'Science Atlas',
-            desc: 'نمایشگاه تعاملی جدول مندلیف با ۱۱۸ عنصر و شبیه‌ساز دمای زنده ۰ تا ۶۰۰۰ کلوین، آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام، نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی.',
-            features: [
-              'جدول مندلیف تعاملی شامل ۱۱۸ عنصر',
-              'شبیه‌ساز دمای زنده از ۰ تا ۶۰۰۰ کلوین',
-              'آناتومی تعاملی بدن با ۲۴ اندام در سه نمای واقعی، X-Ray و هولوگرام',
-              'نمودار ترکیب اتمی بدن و کارگاه ۱۶ واکنش شیمیایی تعاملی'
-            ]
-          },
-          en: {
-            title: 'Science Atlas',
-            titleSub: 'Interactive Periodic Table & Anatomy',
-            desc: 'An interactive web exhibition combining the 118-element periodic table with a live 0–6000K temperature simulator, 24 human anatomy organs across Normal, X-Ray, and Holo modes, an atomic body composition chart, and a 16-recipe chemical reaction forge.',
-            features: [
-              'Interactive periodic table with all 118 elements',
-              'Live temperature simulator from 0 to 6000K',
-              '24 interactive human anatomy organs in Normal, X-Ray, and Holo views',
-              'Atomic body composition chart and 16-recipe chemical reaction forge'
-            ]
-          }
-        },
-        'openkit': {
-          index: 'PRJ — 02 / OPENKIT SUITE',
-          url: 'https://arazj91.github.io/Openkit/',
-          fa: {
-            title: 'OpenKit',
-            titleSub: 'OpenKit Suite',
-            desc: 'جعبه ابزار سریع، متن‌باز و مبتنی بر حریم خصوصی برای توسعه‌دهندگان که کاملاً داخل مرورگر و بدون آپلود داده روی سرور اجرا می‌شود.',
-            features: [
-              'اجرای ۱۰۰٪ سمت کاربر (Client-Side) بدون آپلود به سرور',
-              'هوش مصنوعی درون‌دستگاهی: حذف پس‌زمینه تصویر، تشخیص متن هوش مصنوعی و خلاصه‌سازی',
-              '۵ دسته‌بندی: هوش مصنوعی، فرمت‌دهنده‌های داده، رمزنگاری و امنیت، ابزارهای وب و رسانه، محاسبه‌گرها',
-              'پشتیبانی از ۴ زبان (انگلیسی، فارسی، اسپانیایی، ترکی)، تم روشن/تاریک، علاقه‌مندی‌ها و جستجوی سریع (Ctrl+K)'
-            ]
-          },
-          en: {
-            title: 'OpenKit',
-            titleSub: 'Developer & AI Utility Suite',
-            desc: 'A fast, open-source, privacy-first developer toolkit running completely inside the browser with zero server uploads.',
-            features: [
-              '100% client-side execution with zero server uploads',
-              'On-device AI utilities: background remover, text detector, and summarizer',
-              '5 organized categories: AI, data formatters, encoding & security, web & media, and calculators',
-              '4 languages (English, Persian, Spanish, Turkish), light/dark themes, favorites, and Ctrl+K command palette'
-            ]
-          }
-        }
-      };
-
+      /* Project Details Modal */
       var modal = document.getElementById('projectModal');
-      var modalIndex = document.getElementById('modalIndex');
+      var modalKicker = document.getElementById('modalKicker');
       var modalTitle = document.getElementById('modalTitle');
+      var modalSub = document.getElementById('modalSub');
       var modalDesc = document.getElementById('modalDesc');
       var modalFeatures = document.getElementById('modalFeatures');
       var modalVisit = document.getElementById('modalVisitLink');
@@ -1960,14 +2118,14 @@
           el.appendChild(document.createTextNode(text));
           return;
         }
-        var tokenRe = /(0–6000K|X-Ray|Science Atlas|OpenKit|Client-Side|Ctrl\+K|jadidiaraz04@gmail\.com)/g;
+        var tokenRe = /(X-Ray|Science Atlas|OpenKit|Client-Side|Ctrl\+K|jadidiaraz04@gmail\.com)/g;
         var last = 0;
         var m;
         while ((m = tokenRe.exec(text)) !== null) {
           if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
           var bdi = document.createElement('bdi');
           bdi.setAttribute('dir', 'ltr');
-          bdi.className = 'latin';
+          bdi.className = 'bidi-ltr';
           bdi.textContent = m[0];
           el.appendChild(bdi);
           last = tokenRe.lastIndex;
@@ -1979,34 +2137,22 @@
         var proj = PROJECTS[key];
         if (!proj) return;
         var data = proj[currentLang] || proj.fa;
-        modalIndex.textContent = proj.index;
-        modalTitle.innerHTML = '';
-        var stack = document.createElement('span');
-        stack.className = 'modal-title-stack';
-        var tMain = document.createElement('span');
-        tMain.textContent = data.title;
-        stack.appendChild(tMain);
-        if (data.titleSub) {
-          var tSub = document.createElement('span');
-          tSub.className = 'modal-title-sub';
-          tSub.setAttribute('dir', 'ltr');
-          tSub.textContent = data.titleSub;
-          stack.appendChild(tSub);
-        }
-        modalTitle.appendChild(stack);
-
+        modalKicker.textContent = data.kicker;
+        modalTitle.textContent = data.title;
+        modalSub.textContent = currentLang === 'fa' ? data.sub : '';
+        modalSub.style.display = currentLang === 'fa' ? 'block' : 'none';
         modalDesc.textContent = '';
         appendBidiText(modalDesc, data.desc);
         modalVisit.href = proj.url;
         modalFeatures.innerHTML = '';
-        data.features.forEach(function (item, i) {
+        data.features.forEach(function (item) {
           var li = document.createElement('li');
-          var idx = document.createElement('span');
-          idx.className = 'modal-list__idx';
-          idx.textContent = '0' + (i + 1);
+          var tick = document.createElement('span');
+          tick.className = 'modal-tick';
+          tick.setAttribute('aria-hidden', 'true');
           var txt = document.createElement('span');
           appendBidiText(txt, item);
-          li.appendChild(idx);
+          li.appendChild(tick);
           li.appendChild(txt);
           modalFeatures.appendChild(li);
         });
@@ -2051,18 +2197,13 @@
         }
       });
 
-      /* Scroll Progress Bar (transform scaleX only, cached maxScroll — zero scroll reflow) */
+      /* Scroll Progress Bar */
       var progressBar = document.getElementById('scrollProgressBar');
       var maxScroll = 0;
       var ticking = false;
-      var isScrolling = false;
-      var scrollStopTimer = null;
-      var onScrollStateChange = null;
-
       function measureScroll() {
         maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       }
-
       function updateScrollProgress() {
         if (progressBar) {
           var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
@@ -2070,255 +2211,404 @@
         }
         ticking = false;
       }
-
-      function handleScroll() {
-        if (!isScrolling) {
-          isScrolling = true;
-          if (progressBar) progressBar.classList.add('is-scrolling');
-          if (onScrollStateChange) onScrollStateChange(true);
-        }
-        if (scrollStopTimer) clearTimeout(scrollStopTimer);
-        scrollStopTimer = setTimeout(function () {
-          isScrolling = false;
-          if (progressBar) progressBar.classList.remove('is-scrolling');
-          if (onScrollStateChange) onScrollStateChange(false);
-        }, 140);
-
+      function onScroll() {
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(updateScrollProgress);
         }
       }
-
       measureScroll();
       updateScrollProgress();
-      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', function () {
         measureScroll();
         updateScrollProgress();
       }, { passive: true });
 
-      /* Scroll Reveal via IntersectionObserver (native browser scroll — zero Lenis overhead) */
-      var revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
+      /* Scroll Reveal via IntersectionObserver */
+      var revealEls = document.querySelectorAll('.reveal');
       if (!prefersReduced && 'IntersectionObserver' in window) {
-        var revealObserver = new IntersectionObserver(function (entries) {
+        var revealObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
-              revealObserver.unobserve(entry.target);
+              revealObs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
-        revealEls.forEach(function (el) { revealObserver.observe(el); });
+        }, { threshold: 0.08, rootMargin: '0px 0px -16px 0px' });
+        revealEls.forEach(function (el) { revealObs.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      /* Ultra-lightweight Three.js Hero Sculpture
-         - Pauses immediately during scroll, when offscreen, or when tab is hidden
-         - Clamped deltaTime (<= 0.05s) so resuming never jumps
-         - Mobile-safe pixelRatio (1 on mobile, <= 1.25 on desktop), antialias off on mobile
-         - rAF-throttled pointermove on desktop only, full dispose() cleanup */
-      function initHero3D() {
-        if (prefersReduced || typeof window.THREE === 'undefined') return;
-        var stage = document.getElementById('heroStage');
-        var canvas = document.getElementById('heroCanvas');
-        if (!stage || !canvas) return;
+      /* =====================================================================
+         Hairline Isometric Workshop Figure (Zero Dependencies)
+         Strict isometric projection: sx = (x - y) * cos30, sy = (x + y) * sin30 - z
+         Three stacked architectural layers: OpenKit, Science Atlas, Jadidi Studio Crown.
+         Pointer/touch gently lifts layers & highlights ONLY the active layer in #C84323.
+         ===================================================================== */
+      function initIsoFigure() {
+        var stage = document.getElementById('isoStage');
+        var canvas = document.getElementById('isoCanvas');
+        var layerBtns = document.querySelectorAll('.iso-layer-btn');
+        if (!stage || !canvas || !canvas.getContext) return;
 
-        var renderer;
-        try {
-          renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
-            alpha: true,
-            antialias: isDesktopPointer,
-            preserveDrawingBuffer: false,
-            powerPreference: 'default',
-            stencil: false
-          });
-        } catch (err) {
-          return;
-        }
-        renderer.shadowMap.enabled = false;
-        renderer.setPixelRatio(isDesktopPointer ? Math.min(window.devicePixelRatio || 1, 1.25) : 1);
+        var ctx = canvas.getContext('2d');
+        var COS30 = Math.cos(Math.PI / 6);
+        var SIN30 = Math.sin(Math.PI / 6);
 
-        var scene = new THREE.Scene();
-        var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-        camera.position.z = 5.45;
-
-        var group = new THREE.Group();
-        scene.add(group);
-
-        var icoGeo = new THREE.IcosahedronGeometry(1.18, 0);
-        var wireMat = new THREE.MeshBasicMaterial({ color: 0x111110, wireframe: true, transparent: true, opacity: 0.72 });
-        var icoMesh = new THREE.Mesh(icoGeo, wireMat);
-        group.add(icoMesh);
-
-        var coreGeo = new THREE.OctahedronGeometry(0.42, 0);
-        var coreMat = new THREE.MeshBasicMaterial({ color: 0xC84323 });
-        var coreMesh = new THREE.Mesh(coreGeo, coreMat);
-        group.add(coreMesh);
-
-        var ringGeo = new THREE.TorusGeometry(1.62, 0.016, 6, 64);
-        var ringMat = new THREE.MeshBasicMaterial({ color: 0xC84323, transparent: true, opacity: 0.85 });
-        var ringMesh = new THREE.Mesh(ringGeo, ringMat);
-        ringMesh.rotation.x = Math.PI * 0.38;
-        ringMesh.rotation.y = -Math.PI * 0.14;
-        group.add(ringMesh);
-
-        function updateColors(theme) {
-          var isDark = theme === 'dark';
-          wireMat.color.setHex(isDark ? 0xF4F2EC : 0x111110);
-          coreMat.color.setHex(isDark ? 0xEA6444 : 0xC84323);
-          ringMat.color.setHex(isDark ? 0xEA6444 : 0xC84323);
-          if (rafId === null) renderer.render(scene, camera);
-        }
-        updateColors(document.documentElement.getAttribute('data-theme') || 'light');
-        window.__updateHeroSceneColors = updateColors;
-
-        var stageRect = stage.getBoundingClientRect();
-        function resize() {
-          stageRect = stage.getBoundingClientRect();
-          if (stageRect.width === 0 || stageRect.height === 0) return;
-          renderer.setSize(stageRect.width, stageRect.height, false);
-          camera.aspect = stageRect.width / stageRect.height;
-          camera.updateProjectionMatrix();
-          if (rafId === null) renderer.render(scene, camera);
-        }
-
+        var width = 0;
+        var height = 0;
+        var dpr = 1;
         var inView = true;
         var docVisible = !document.hidden;
         var rafId = null;
-        var lastTime = 0;
 
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-        stage.classList.add('is-webgl');
+        var activeLayer = 'studio'; // 'studio' | 'atlas' | 'openkit'
+        var pointerX = 0;
+        var pointerY = 0;
+        var smoothX = 0;
+        var smoothY = 0;
+        var targetLift = 1; // 1 = calm separated editorial view, >1 = expanded on pointer
+        var smoothLift = 1;
 
-        var targetX = 0;
-        var targetY = 0;
-        var pendingPointer = null;
-        var pointerRafId = null;
-
-        function flushPointer() {
-          pointerRafId = null;
-          if (!pendingPointer || stageRect.width === 0 || stageRect.height === 0) return;
-          targetX = ((pendingPointer.x - stageRect.left) / stageRect.width - 0.5) * 0.6;
-          targetY = ((pendingPointer.y - stageRect.top) / stageRect.height - 0.5) * 0.6;
-          pendingPointer = null;
-        }
-
-        function onPointerMove(e) {
-          pendingPointer = { x: e.clientX, y: e.clientY };
-          if (pointerRafId === null) {
-            pointerRafId = requestAnimationFrame(flushPointer);
+        function setActiveLayer(layer) {
+          activeLayer = layer;
+          layerBtns.forEach(function (btn) {
+            var isMatch = btn.getAttribute('data-layer') === layer;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-selected', String(isMatch));
+          });
+          if (prefersReduced) {
+            draw();
+          } else {
+            ensureRunning();
           }
         }
 
-        function onPointerLeave() {
-          pendingPointer = null;
-          targetX = 0;
-          targetY = 0;
+        layerBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setActiveLayer(btn.getAttribute('data-layer'));
+          });
+        });
+
+        function resize() {
+          var rect = stage.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          width = rect.width;
+          height = rect.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          draw();
         }
 
-        if (isDesktopPointer) {
-          stage.addEventListener('pointermove', onPointerMove, { passive: true });
-          stage.addEventListener('pointerleave', onPointerLeave, { passive: true });
+        function palette() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          return {
+            bg: isDark ? '#0C0C0B' : '#F5F4F0',
+            slabFill: isDark ? 'rgba(20, 20, 18, 0.88)' : 'rgba(250, 249, 246, 0.90)',
+            slabAccentFill: isDark ? 'rgba(226, 94, 63, 0.08)' : 'rgba(200, 67, 35, 0.06)',
+            stroke: isDark ? 'rgba(242, 240, 234, 0.34)' : 'rgba(20, 20, 19, 0.28)',
+            strokeStrong: isDark ? 'rgba(242, 240, 234, 0.72)' : 'rgba(20, 20, 19, 0.72)',
+            strokeFaint: isDark ? 'rgba(242, 240, 234, 0.12)' : 'rgba(20, 20, 19, 0.11)',
+            accent: isDark ? '#E25E3F' : '#C84323'
+          };
         }
 
-        function canRun() {
-          return inView && docVisible && !isScrolling && !prefersReduced;
+        function proj(x, y, z, scale, ox, oy) {
+          return {
+            x: ox + (x - y) * COS30 * scale,
+            y: oy + ((x + y) * SIN30 - z) * scale
+          };
         }
 
-        function stopLoop() {
-          if (rafId !== null) {
-            cancelAnimationFrame(rafId);
+        function drawPoly(pts, fill, stroke, lineWidth, dash) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+          if (fill) {
+            ctx.fillStyle = fill;
+            ctx.fill();
+          }
+          if (stroke) {
+            ctx.save();
+            ctx.setLineDash(dash || []);
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineWidth || 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        function drawIsoBox(cx, cy, z0, w, d, h, scale, ox, oy, fillTop, strokeMain, lw) {
+          var hw = w / 2;
+          var hd = d / 2;
+          var p0 = proj(cx - hw, cy - hd, z0 + h, scale, ox, oy);
+          var p1 = proj(cx + hw, cy - hd, z0 + h, scale, ox, oy);
+          var p2 = proj(cx + hw, cy + hd, z0 + h, scale, ox, oy);
+          var p3 = proj(cx - hw, cy + hd, z0 + h, scale, ox, oy);
+
+          var b1 = proj(cx + hw, cy - hd, z0, scale, ox, oy);
+          var b2 = proj(cx + hw, cy + hd, z0, scale, ox, oy);
+          var b3 = proj(cx - hw, cy + hd, z0, scale, ox, oy);
+
+          // Left-front face
+          drawPoly([p3, p2, b2, b3], fillTop, strokeMain, lw);
+          // Right-front face
+          drawPoly([p2, p1, b1, b2], fillTop, strokeMain, lw);
+          // Top face
+          drawPoly([p0, p1, p2, p3], fillTop, strokeMain, lw);
+        }
+
+        function draw() {
+          if (width === 0 || height === 0) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+
+          var c = palette();
+          var scale = Math.min(width, height) * 0.235;
+          var ox = width * 0.5 + smoothX * 14;
+          var oy = height * 0.64 + smoothY * 6;
+
+          var gap = 0.62 * smoothLift;
+          var zBase = -0.35;
+          var zAtlas = zBase + gap + (activeLayer === 'atlas' ? 0.14 : 0);
+          var zStudio = zBase + gap * 2 + (activeLayer === 'studio' ? 0.18 : 0);
+          var zOpen = zBase + (activeLayer === 'openkit' ? -0.06 : 0);
+
+          // 1. Subtle architectural ground grid
+          ctx.save();
+          ctx.strokeStyle = c.strokeFaint;
+          ctx.lineWidth = 1;
+          for (var g = -1.6; g <= 1.61; g += 0.4) {
+            var a1 = proj(g, -1.6, zBase - 0.18, scale, ox, oy);
+            var a2 = proj(g, 1.6, zBase - 0.18, scale, ox, oy);
+            ctx.beginPath();
+            ctx.moveTo(a1.x, a1.y);
+            ctx.lineTo(a2.x, a2.y);
+            ctx.stroke();
+
+            var b1 = proj(-1.6, g, zBase - 0.18, scale, ox, oy);
+            var b2 = proj(1.6, g, zBase - 0.18, scale, ox, oy);
+            ctx.beginPath();
+            ctx.moveTo(b1.x, b1.y);
+            ctx.lineTo(b2.x, b2.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Corner vertical dashed axis guides linking all 3 layers
+          var corners = [
+            [-1.12, -1.12],
+            [1.12, -1.12],
+            [1.12, 1.12],
+            [-1.12, 1.12]
+          ];
+          ctx.save();
+          ctx.strokeStyle = c.strokeFaint;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 5]);
+          corners.forEach(function (pt) {
+            var low = proj(pt[0], pt[1], zOpen, scale, ox, oy);
+            var high = proj(pt[0], pt[1], zStudio + 0.14, scale, ox, oy);
+            ctx.beginPath();
+            ctx.moveTo(low.x, low.y);
+            ctx.lineTo(high.x, high.y);
+            ctx.stroke();
+          });
+          ctx.restore();
+
+          // 2. LAYER 1: OpenKit (Modular Precision Blocks)
+          var isOpenActive = activeLayer === 'openkit';
+          var openStroke = isOpenActive ? c.accent : c.stroke;
+          var openFill = isOpenActive ? c.slabAccentFill : c.slabFill;
+          drawIsoBox(0, 0, zOpen - 0.08, 2.24, 2.24, 0.1, scale, ox, oy, openFill, openStroke, isOpenActive ? 1.35 : 1);
+
+          // Precision tool blocks arranged on the OpenKit tray
+          drawIsoBox(-0.46, -0.42, zOpen + 0.02, 0.72, 0.66, 0.16, scale, ox, oy, c.slabFill, openStroke, isOpenActive ? 1.25 : 0.95);
+          drawIsoBox(0.46, -0.42, zOpen + 0.02, 0.72, 0.66, 0.22, scale, ox, oy, isOpenActive ? c.slabAccentFill : c.slabFill, openStroke, isOpenActive ? 1.3 : 0.95);
+          drawIsoBox(-0.46, 0.44, zOpen + 0.02, 0.72, 0.66, 0.12, scale, ox, oy, c.slabFill, openStroke, isOpenActive ? 1.2 : 0.9);
+          drawIsoBox(0.46, 0.44, zOpen + 0.02, 0.72, 0.66, 0.18, scale, ox, oy, c.slabFill, openStroke, isOpenActive ? 1.2 : 0.9);
+
+          // 3. LAYER 2: Science Atlas (Periodic grid + isometric atomic orbital)
+          var isAtlasActive = activeLayer === 'atlas';
+          var atlasStroke = isAtlasActive ? c.accent : c.stroke;
+          var atlasFill = isAtlasActive ? c.slabAccentFill : c.slabFill;
+          drawIsoBox(0, 0, zAtlas, 2.24, 2.24, 0.07, scale, ox, oy, atlasFill, atlasStroke, isAtlasActive ? 1.35 : 1);
+
+          // Subtle periodic grid lines etched on the Atlas slab
+          var zAtlasTop = zAtlas + 0.07;
+          ctx.save();
+          ctx.strokeStyle = isAtlasActive ? c.accent : c.strokeFaint;
+          ctx.globalAlpha = isAtlasActive ? 0.35 : 1;
+          ctx.lineWidth = 1;
+          for (var p = -0.75; p <= 0.76; p += 0.375) {
+            var pa1 = proj(p, -0.92, zAtlasTop, scale, ox, oy);
+            var pa2 = proj(p, 0.92, zAtlasTop, scale, ox, oy);
+            ctx.beginPath();
+            ctx.moveTo(pa1.x, pa1.y);
+            ctx.lineTo(pa2.x, pa2.y);
+            ctx.stroke();
+
+            var pb1 = proj(-0.92, p, zAtlasTop, scale, ox, oy);
+            var pb2 = proj(0.92, p, zAtlasTop, scale, ox, oy);
+            ctx.beginPath();
+            ctx.moveTo(pb1.x, pb1.y);
+            ctx.lineTo(pb2.x, pb2.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Isometric atomic ring & nucleus floating on Science Atlas plane
+          ctx.save();
+          ctx.beginPath();
+          var segs = 56;
+          for (var s = 0; s <= segs; s++) {
+            var ang = (s / segs) * Math.PI * 2;
+            var rx = Math.cos(ang) * 0.68;
+            var ry = Math.sin(ang) * 0.68;
+            var rz = zAtlasTop + 0.08 + Math.sin(ang) * 0.14;
+            var rp = proj(rx, ry, rz, scale, ox, oy);
+            if (s === 0) ctx.moveTo(rp.x, rp.y);
+            else ctx.lineTo(rp.x, rp.y);
+          }
+          ctx.strokeStyle = isAtlasActive ? c.accent : c.strokeStrong;
+          ctx.lineWidth = isAtlasActive ? 1.4 : 1;
+          ctx.stroke();
+
+          var nuc = proj(0, 0, zAtlasTop + 0.08, scale, ox, oy);
+          ctx.beginPath();
+          ctx.arc(nuc.x, nuc.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = isAtlasActive ? c.accent : c.strokeStrong;
+          ctx.fill();
+          ctx.restore();
+
+          // 4. LAYER 3: Jadidi Studio Architectural Crown (echoing the logo geometry)
+          var isStudioActive = activeLayer === 'studio';
+          var studioStroke = isStudioActive ? c.accent : c.strokeStrong;
+          var studioFill = isStudioActive ? c.slabAccentFill : c.slabFill;
+          drawIsoBox(0, 0, zStudio, 2.24, 2.24, 0.06, scale, ox, oy, studioFill, studioStroke, isStudioActive ? 1.4 : 1.05);
+
+          // Open architectural frame (echoes Jadidi Studio square bracket logo mark)
+          var zTop = zStudio + 0.06;
+          var f0 = proj(-0.82, 0.82, zTop, scale, ox, oy);
+          var f1 = proj(-0.82, -0.82, zTop, scale, ox, oy);
+          var f2 = proj(0.82, -0.82, zTop, scale, ox, oy);
+          var f3 = proj(0.82, 0.82, zTop, scale, ox, oy);
+          ctx.save();
+          ctx.strokeStyle = isStudioActive ? c.accent : c.strokeStrong;
+          ctx.lineWidth = isStudioActive ? 1.65 : 1.2;
+          ctx.beginPath();
+          ctx.moveTo(f3.x, f3.y);
+          ctx.lineTo(f0.x, f0.y);
+          ctx.lineTo(f1.x, f1.y);
+          ctx.lineTo(f2.x, f2.y);
+          ctx.stroke();
+
+          // Inner geometric prism line
+          drawIsoBox(-0.08, 0.06, zTop + 0.04, 0.62, 0.62, 0.24, scale, ox, oy, c.slabFill, studioStroke, isStudioActive ? 1.35 : 1);
+
+          // Iconic floating brand dot (echoes the logo's corner circle)
+          var dotPt = proj(0.76, -0.76, zTop + 0.42, scale, ox, oy);
+          ctx.beginPath();
+          ctx.arc(dotPt.x, dotPt.y, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = c.accent;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function tick() {
+          if (!inView || !docVisible || prefersReduced) {
             rafId = null;
-          }
-          lastTime = 0;
-        }
-
-        function renderLoop(now) {
-          if (!canRun()) {
-            stopLoop();
             return;
           }
-          var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
-          lastTime = now;
+          var dx = pointerX - smoothX;
+          var dy = pointerY - smoothY;
+          var dl = targetLift - smoothLift;
+          smoothX += dx * 0.1;
+          smoothY += dy * 0.1;
+          smoothLift += dl * 0.1;
 
-          var smooth = 1 - Math.exp(-2.6 * dt);
-          group.rotation.y += 0.27 * dt;
-          group.rotation.x += (targetY - group.rotation.x) * smooth;
-          group.rotation.z += (targetX * 0.4 - group.rotation.z) * smooth;
-          coreMesh.rotation.y -= 0.72 * dt;
-          coreMesh.rotation.x += 0.48 * dt;
-          ringMesh.rotation.z += 0.18 * dt;
+          draw();
 
-          renderer.render(scene, camera);
-          rafId = requestAnimationFrame(renderLoop);
-        }
-
-        function startLoop() {
-          if (rafId === null && canRun()) {
-            lastTime = 0;
-            rafId = requestAnimationFrame(renderLoop);
-          }
-        }
-
-        onScrollStateChange = function (scrollingNow) {
-          if (scrollingNow) {
-            stopLoop();
+          if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002 || Math.abs(dl) > 0.002) {
+            rafId = requestAnimationFrame(tick);
           } else {
-            startLoop();
+            rafId = null;
           }
-        };
+        }
 
-        var obs = null;
+        function ensureRunning() {
+          if (rafId === null && inView && docVisible && !prefersReduced) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        function handlePointer(clientX, clientY) {
+          if (prefersReduced) return;
+          var rect = stage.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          var nx = (clientX - rect.left) / rect.width;
+          var ny = (clientY - rect.top) / rect.height;
+          pointerX = (nx - 0.5) * 1.4;
+          pointerY = (ny - 0.5) * 1.2;
+          targetLift = 1.22;
+
+          if (ny < 0.36) setActiveLayer('studio');
+          else if (ny < 0.66) setActiveLayer('atlas');
+          else setActiveLayer('openkit');
+
+          ensureRunning();
+        }
+
+        stage.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'mouse') {
+            handlePointer(e.clientX, e.clientY);
+          }
+        }, { passive: true });
+
+        stage.addEventListener('pointerdown', function (e) {
+          handlePointer(e.clientX, e.clientY);
+        }, { passive: true });
+
+        stage.addEventListener('pointerleave', function () {
+          if (prefersReduced) return;
+          pointerX = 0;
+          pointerY = 0;
+          targetLift = 1;
+          ensureRunning();
+        }, { passive: true });
+
         if ('IntersectionObserver' in window) {
-          obs = new IntersectionObserver(function (entries) {
+          var obs = new IntersectionObserver(function (entries) {
             inView = entries[0].isIntersecting;
-            if (inView) {
-              stageRect = stage.getBoundingClientRect();
-              startLoop();
-            } else {
-              stopLoop();
+            if (!inView && rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
             }
           }, { threshold: 0.05 });
           obs.observe(stage);
         }
 
-        function onVisibilityChange() {
+        document.addEventListener('visibilitychange', function () {
           docVisible = !document.hidden;
-          if (docVisible) startLoop();
-          else stopLoop();
-        }
-        document.addEventListener('visibilitychange', onVisibilityChange);
-
-        window.__disposeHero3D = function () {
-          stopLoop();
-          if (pointerRafId !== null) {
-            cancelAnimationFrame(pointerRafId);
-            pointerRafId = null;
+          if (!docVisible && rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
           }
-          if (obs) obs.disconnect();
-          window.removeEventListener('resize', resize);
-          document.removeEventListener('visibilitychange', onVisibilityChange);
-          if (isDesktopPointer) {
-            stage.removeEventListener('pointermove', onPointerMove);
-            stage.removeEventListener('pointerleave', onPointerLeave);
-          }
-          icoGeo.dispose();
-          coreGeo.dispose();
-          ringGeo.dispose();
-          wireMat.dispose();
-          coreMat.dispose();
-          ringMat.dispose();
-          renderer.dispose();
-        };
+        });
 
-        renderer.render(scene, camera);
-        startLoop();
+        window.addEventListener('resize', resize, { passive: true });
+        window.__drawIsoNow = draw;
+
+        resize();
       }
 
+      /* Wire Language Switcher & Boot */
       var langToggleBtn = document.getElementById('langToggle');
       if (langToggleBtn) {
         langToggleBtn.addEventListener('click', function () {
@@ -2326,15 +2616,7 @@
         });
       }
       applyLanguage(currentLang);
-
-      if (document.readyState === 'complete') {
-        initHero3D();
-      } else {
-        window.addEventListener('load', initHero3D, { once: true });
-      }
-      window.addEventListener('pagehide', function () {
-        if (window.__disposeHero3D) window.__disposeHero3D();
-      });
+      initIsoFigure();
     })();
   </script>
 </body>
